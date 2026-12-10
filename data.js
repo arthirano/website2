@@ -249,18 +249,35 @@ const SITE_DATA = {
     },
     company: {
       eyebrow: "ABOUT US",
-      headline: "How It Began & Leadership",
+      headline: "How it began.",
       story: {
-        year: "2026",
-        title: "Establishing an Integrated Cross-Border Platform",
-        body: "Launched Bluebird Mahjong Studio, establishing Las Vegas's premier Japanese Riichi mahjong hub. Operating an integrated growth platform bridging Japanese enterprises and Las Vegas through strategy, flagship venues, and digital storytelling."
+        eyebrow: "OUR STORY",
+        body: "JPN Entertainment LLC was founded in 2023 by Art Hirano. With a background spanning both the United States and Japan, Art developed a deep understanding of both cultures. During visits to Las Vegas beginning in 2018, he was captivated by the city's vibrant energy and saw an opportunity to introduce authentic Japanese experiences. That vision became JPN Entertainment LLC.",
+        timeline: [
+          {
+            year: "2018",
+            desc: "Art Hirano begins visiting Las Vegas and is captivated by the city's energy."
+          },
+          {
+            year: "2023",
+            desc: "JPN Entertainment LLC is founded to introduce authentic Japanese experiences."
+          },
+          {
+            year: "2026",
+            desc: "Launched Bluebird Mahjong Studio, establishing Las Vegas's premier Japanese Riichi mahjong hub. Operating an integrated growth platform bridging Japanese enterprises and Las Vegas through strategy, flagship venues, and digital storytelling."
+          }
+        ]
       },
+      leadershipEyebrow: "LEADERSHIP",
+      leadershipHeadline: "Executive Team",
       leaders: [
         {
           initials: "AH",
           name: "Art Hirano",
           role: "FOUNDER & MANAGING MEMBER",
-          org: "JPN Entertainment LLC",
+          orgLines: [
+            "JPN Entertainment LLC"
+          ],
           bio: [
             "Graduate of the Department of Management, Faculty of Economics, Gakushuin University",
             "Seasoned business leader with 15+ years of experience",
@@ -272,14 +289,23 @@ const SITE_DATA = {
           initials: "KL",
           name: "Kurtiz Le",
           role: "CO-FOUNDER & CEO",
-          org: "Bluebird Mahjong Studio | JPN Entertainment LLC - Series A",
+          orgLines: [
+            "Bluebird Mahjong Studio",
+            "JPN Entertainment LLC - Series A"
+          ],
           bio: [
             "Graduate of the University of Nevada, Las Vegas (UNLV)",
             "Extensive experience in systems engineering and government projects",
             "Proven track record in community building and operational management of the first mahjong studio in Vegas"
           ]
         }
-      ]
+      ],
+      bridgeCta: {
+        eyebrow: "WANT TO KNOW MORE?",
+        headline: "Let us build your bridge.",
+        body: "Get in touch with us today for further details. We are here to answer any questions you may have.",
+        button: "Contact Our Team"
+      }
     },
     contact: {
       eyebrow: "GET IN TOUCH",
@@ -568,18 +594,35 @@ const SITE_DATA = {
     },
     company: {
       eyebrow: "ABOUT US",
-      headline: "沿革・経営陣",
+      headline: "私たちの歩み（How it began.）",
       story: {
-        year: "2026",
-        title: "日米を繋ぐ統合型グロース・プラットフォームの確立",
-        body: "ラスベガス最大級の日本式リーチ麻雀拠点「Bluebird Mahjong Studio」を設立。戦略コンサルティング、自社フラッグシップ拠点の運営、デジタルストーリーテリングを統合したプラットフォームにより、日本企業とラスベガスを結びつけています。"
+        eyebrow: "OUR STORY",
+        body: "JPN Entertainment LLCは2023年、平野アート（Art Hirano）によって設立されました。日米双方でのバックグラウンドを持つ平野は、両国の文化に対する深い理解を培い、2018年よりラスベガスを訪れる中でこの街の圧倒的なエネルギーと可能性に魅了されました。「本物の日本体験とビジネスをラスベガスへ届けたい」というそのビジョンから、JPN Entertainment LLCが誕生しました。",
+        timeline: [
+          {
+            year: "2018",
+            desc: "平野アートがラスベガスへの渡航を開始し、都市の持つ活気とビジネスチャンスに魅了される。"
+          },
+          {
+            year: "2023",
+            desc: "本格的な日本体験と日米ビジネスの架け橋となるべく、JPN Entertainment LLCを設立。"
+          },
+          {
+            year: "2026",
+            desc: "ラスベガス最大級の日本式リーチ麻雀拠点「Bluebird Mahjong Studio」を開設。戦略・リアル拠点・デジタル発信を統合したグロース・プラットフォームを展開。"
+          }
+        ]
       },
+      leadershipEyebrow: "LEADERSHIP",
+      leadershipHeadline: "経営陣プロフィール",
       leaders: [
         {
           initials: "AH",
           name: "Art Hirano",
           role: "代表取締役（FOUNDER & MANAGING MEMBER）",
-          org: "JPN Entertainment LLC",
+          orgLines: [
+            "JPN Entertainment LLC"
+          ],
           bio: [
             "学習院大学 経済学部 経営学科 卒業",
             "15年以上の豊富なビジネス・マネジメント経験",
@@ -591,14 +634,23 @@ const SITE_DATA = {
           initials: "KL",
           name: "Kurtiz Le",
           role: "CEO（CO-FOUNDER & CEO）",
-          org: "Bluebird Mahjong Studio | JPN Entertainment LLC - Series A",
+          orgLines: [
+            "Bluebird Mahjong Studio",
+            "JPN Entertainment LLC - Series A"
+          ],
           bio: [
             "ネバダ大学ラスベガス校（UNLV）卒業",
             "システムエンジニアリングおよび政府関連プロジェクトにおける豊富な経験",
             "ラスベガス初の本格麻雀スタジオのコミュニティ構築・運営マネジメントを牽引"
           ]
         }
-      ]
+      ],
+      bridgeCta: {
+        eyebrow: "WANT TO KNOW MORE?",
+        headline: "Let us build your bridge.",
+        body: "ラスベガス進出や現地事業展開に関するご質問・ご相談など、お気軽にお問い合わせください。",
+        button: "お問い合わせはこちら"
+      }
     },
     contact: {
       eyebrow: "GET IN TOUCH",
