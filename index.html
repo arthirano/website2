@@ -19,13 +19,13 @@
           },
           colors: {
             brand: {
-              forest: '#062C22',
-              deep: '#0B3B2E',
+              forest: '#052920',
+              deep: '#0B3D30',
               green: '#047857',
               emerald: '#059669',
               mint: '#10B981',
               sage: '#ECFDF5',
-              sand: '#F3F6F1'
+              sand: '#F2F6F3'
             }
           }
         }
@@ -33,738 +33,877 @@
     }
   </script>
 </head>
-<body class="bg-white text-slate-800 antialiased selection:bg-emerald-700 selection:text-white">
+<body class="bg-white text-slate-800 antialiased selection:bg-emerald-700 selection:text-white flex flex-col min-h-screen">
 
   <!-- Navigation -->
   <header class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-900/10">
     <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-lg bg-brand-forest flex items-center justify-center text-white font-display font-bold text-lg tracking-tight group-hover:bg-brand-green transition">JPN</div>
+      <a href="#home" onclick="navigateTo('home', event)" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-brand-forest via-brand-deep to-brand-green flex items-center justify-center text-white font-display font-bold text-lg tracking-tight shadow-sm group-hover:from-brand-green group-hover:to-brand-emerald transition">JPN</div>
         <div>
           <span class="block font-display font-bold text-brand-forest text-lg leading-none">JPN Entertainment</span>
           <span class="block text-[11px] tracking-widest text-emerald-800/70 uppercase mt-1">Bridging Japan &amp; Las Vegas</span>
         </div>
       </a>
 
+      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-        <a href="#home" class="hover:text-brand-green transition"><span class="lang-en">Home</span><span class="lang-jp hidden">ホーム</span></a>
-        <a href="#services" class="hover:text-brand-green transition"><span class="lang-en">Services</span><span class="lang-jp hidden">事業内容</span></a>
-        <a href="#work" class="hover:text-brand-green transition"><span class="lang-en">Our Work</span><span class="lang-jp hidden">導入実績</span></a>
-        <a href="#company" class="hover:text-brand-green transition"><span class="lang-en">Company</span><span class="lang-jp hidden">会社概要</span></a>
-        <a href="#contact" class="px-4 py-2 rounded-lg bg-brand-forest text-white hover:bg-brand-green transition"><span class="lang-en">Contact</span><span class="lang-jp hidden">お問い合わせ</span></a>
+        <a href="#home" data-nav="home" onclick="navigateTo('home', event)" class="nav-link hover:text-brand-green transition"><span class="lang-en">Home</span><span class="lang-jp hidden">ホーム</span></a>
+        <a href="#services" data-nav="services" onclick="navigateTo('services', event)" class="nav-link hover:text-brand-green transition"><span class="lang-en">Services</span><span class="lang-jp hidden">事業内容</span></a>
+        <a href="#work" data-nav="work" onclick="navigateTo('work', event)" class="nav-link hover:text-brand-green transition"><span class="lang-en">Our Work</span><span class="lang-jp hidden">導入実績</span></a>
+        <a href="#company" data-nav="company" onclick="navigateTo('company', event)" class="nav-link hover:text-brand-green transition"><span class="lang-en">Company</span><span class="lang-jp hidden">会社概要</span></a>
+        <a href="#contact" data-nav="contact" onclick="navigateTo('contact', event)" class="px-4 py-2 rounded-lg bg-gradient-to-r from-brand-forest to-brand-green text-white hover:from-brand-green hover:to-brand-emerald transition shadow-sm"><span class="lang-en">Contact</span><span class="lang-jp hidden">お問い合わせ</span></a>
       </nav>
 
+      <!-- Language Toggle & Mobile Menu Button -->
       <div class="flex items-center gap-3">
         <div class="inline-flex rounded-lg border border-emerald-900/15 p-0.5 bg-emerald-50/70">
           <button id="btn-en" onclick="switchLang('en')" class="px-3 py-1.5 text-xs font-bold rounded-md transition bg-white text-brand-forest shadow-sm">EN</button>
           <button id="btn-jp" onclick="switchLang('jp')" class="px-3 py-1.5 text-xs font-bold rounded-md transition text-slate-500 hover:text-brand-forest">JP</button>
         </div>
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-brand-forest hover:bg-emerald-50" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-emerald-900/10 px-6 py-4 space-y-3 text-sm font-medium">
+      <a href="#home" onclick="navigateTo('home', event); toggleMobileMenu();" class="block py-1 text-slate-700"><span class="lang-en">Home</span><span class="lang-jp hidden">ホーム</span></a>
+      <a href="#services" onclick="navigateTo('services', event); toggleMobileMenu();" class="block py-1 text-slate-700"><span class="lang-en">Services</span><span class="lang-jp hidden">事業内容</span></a>
+      <a href="#work" onclick="navigateTo('work', event); toggleMobileMenu();" class="block py-1 text-slate-700"><span class="lang-en">Our Work</span><span class="lang-jp hidden">導入実績</span></a>
+      <a href="#company" onclick="navigateTo('company', event); toggleMobileMenu();" class="block py-1 text-slate-700"><span class="lang-en">Company</span><span class="lang-jp hidden">会社概要</span></a>
+      <a href="#contact" onclick="navigateTo('contact', event); toggleMobileMenu();" class="block py-2 text-center rounded-lg bg-gradient-to-r from-brand-forest to-brand-green text-white"><span class="lang-en">Contact</span><span class="lang-jp hidden">お問い合わせ</span></a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="relative pt-32 pb-24 lg:pt-44 lg:pb-32 bg-gradient-to-br from-brand-forest via-brand-deep to-[#041E17] text-white overflow-hidden">
-    <div class="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_top_right,_#10B981_0%,_transparent_55%)]"></div>
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-    <div>
-        <p class="text-emerald-300 font-semibold text-xs tracking-[0.2em] uppercase mb-4">LAS VEGAS × JAPAN BUSINESS DEVELOPMENT</p>
-        <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl sm:whitespace-nowrap font-extrabold tracking-tight leading-tight">
-          <span class="lang-en">Bridging Japan and Las Vegas</span>
-          <span class="lang-jp hidden">日本とラスベガスを繋ぐ架け橋</span>
-        </h1>
-        <p class="mt-4 text-xl sm:text-2xl text-emerald-200 font-medium max-w-3xl">
-          <span class="lang-en">A Gateway to Growth, Culture, and Connection.</span>
-          <span class="lang-jp hidden">成長・文化・ビジネスを結びつけるゲートウェイ</span>
-        </p>
-        <p class="mt-6 text-emerald-50/85 text-base sm:text-lg leading-relaxed max-w-3xl">
-          <span class="lang-en">Our mission is to bridge the gap between Japan and Las Vegas, enriching the world by facilitating Japanese companies' entry into the Vegas market, fostering connections between local businesses, and promoting Japanese culture and subcultures to Las Vegas.</span>
-          <span class="lang-jp hidden">私たちのミッションは、日本とラスベガスの架け橋となり、日本企業のラスベガス市場参入の支援、現地企業とのビジネスネットワーク構築、そして日本の魅力ある文化・サブカルチャーの発信を通じて社会に新たな価値を創造することです。</span>
-        </p>
-        <div class="mt-10 flex flex-wrap gap-4">
-          <a href="#services" class="px-6 py-3.5 rounded-lg bg-brand-emerald hover:bg-emerald-500 text-white font-semibold text-sm transition shadow-lg shadow-emerald-950/60">
-            <span class="lang-en">Explore Services</span><span class="lang-jp hidden">事業内容を見る</span>
-          </a>
-          <a href="#work" class="px-6 py-3.5 rounded-lg border border-emerald-400/40 hover:border-white hover:bg-white/10 text-white font-semibold text-sm transition">
-            <span class="lang-en">View Case Studies</span><span class="lang-jp hidden">実績・事例を見る</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Main View Container -->
+  <main class="flex-grow pt-20">
 
-  <!-- Positioning Statement -->
-  <section class="py-20 lg:py-28 bg-brand-sand border-b border-emerald-900/10">
-    <div class="max-w-7xl mx-auto px-6 text-center">
-      <p class="text-brand-green font-bold text-xs tracking-[0.2em] uppercase mb-3">OUR ECOSYSTEM</p>
-      <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl md:whitespace-nowrap font-bold text-brand-forest leading-tight">
-        <span class="lang-en">Unlocking the Las Vegas Market for Japanese Enterprise.</span>
-        <span class="lang-jp hidden">日本企業のラスベガス市場参入と現地定着を実現</span>
-      </h2>
-      <p class="mt-6 text-slate-600 text-base sm:text-lg leading-relaxed max-w-4xl mx-auto">
-        <span class="lang-en">As a premier global hub for hospitality and entertainment, Las Vegas offers unmatched opportunities for expansion. Unlike traditional agencies that only advise from afar, we provide an integrated growth ecosystem—combining data-driven market strategy, hands-on physical venue operations, and localized digital storytelling to turn market entry into lasting local traction.</span>
-        <span class="lang-jp hidden">ホスピタリティとエンターテインメントの世界的中心地であるラスベガスには、比類なき事業拡大のチャンスが広がっています。遠隔から助言するだけの従来の代理店とは異なり、私たちは「データに基づく市場戦略」「自社でのリアル拠点運営」「現地消費者に刺さるデジタル発信」を融合させた統合型グロース・エコシステムを提供し、市場参入を確かな事業成長へと導きます。</span>
-      </p>
-    </div>
-  </section>
-
-  <!-- Integrated Growth Engine -->
-  <section class="py-20 lg:py-28 bg-white">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="max-w-3xl">
-        <p class="text-brand-green font-bold text-xs tracking-[0.2em] uppercase mb-3">OUR INTEGRATED GROWTH ENGINE</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-forest">
-          <span class="lang-en">From Market Strategy to Local Traction</span>
-          <span class="lang-jp hidden">戦略立案から現地での顧客定着まで一気通貫で支援</span>
-        </h2>
-        <p class="mt-4 text-slate-600 text-base sm:text-lg">
-          <span class="lang-en">We bridge the gap between strategy and execution by operating three pillars in-house:</span>
-          <span class="lang-jp hidden">戦略と現場実行のギャップを埋めるため、3つの専門機能をすべて自社内に保有しています：</span>
-        </p>
-      </div>
-
-      <div class="mt-12 grid md:grid-cols-3 gap-8">
-        <div class="p-8 rounded-2xl bg-brand-sand border border-emerald-900/10 hover:border-brand-green/40 transition">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="font-display font-extrabold text-2xl text-brand-green">01</span>
-            <span class="text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded bg-emerald-100 text-brand-forest">STRATEGY</span>
-          </div>
-          <h3 class="font-display text-xl font-bold text-brand-forest">
-            <span class="lang-en">Marketing &amp; Consultation</span>
-            <span class="lang-jp hidden">マーケティング＆コンサルティング</span>
-          </h3>
-          <p class="mt-3 text-slate-600 text-sm leading-relaxed">
-            <span class="lang-en">We map your path to market through granular research, site selection, and strategic local partnerships.</span>
-            <span class="lang-jp hidden">綿密な市場調査、最適な商業立地選定、現地有力パートナーとの提携構築により、市場参入のロードマップを描きます。</span>
-          </p>
-        </div>
-
-        <div class="p-8 rounded-2xl bg-brand-sand border border-emerald-900/10 hover:border-brand-green/40 transition">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="font-display font-extrabold text-2xl text-brand-green">02</span>
-            <span class="text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded bg-emerald-100 text-brand-forest">VALIDATION</span>
-          </div>
-          <h3 class="font-display text-xl font-bold text-brand-forest">
-            <span class="lang-en">Physical Hub Operations</span>
-            <span class="lang-jp hidden">フィジカルハブ運営</span>
-          </h3>
-          <p class="mt-3 text-slate-600 text-sm leading-relaxed">
-            <span class="lang-en">We prove what works on the ground by operating our own flagship Las Vegas venues and active communities.</span>
-            <span class="lang-jp hidden">ラスベガスで自社旗艦拠点とアクティブなコミュニティを直接運営することで、机上の空論ではない現場の集客・運営ノウハウを実証しています。</span>
-          </p>
-        </div>
-
-        <div class="p-8 rounded-2xl bg-brand-sand border border-emerald-900/10 hover:border-brand-green/40 transition">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="font-display font-extrabold text-2xl text-brand-green">03</span>
-            <span class="text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded bg-emerald-100 text-brand-forest">AMPLIFICATION</span>
-          </div>
-          <h3 class="font-display text-xl font-bold text-brand-forest">
-            <span class="lang-en">Content Creation</span>
-            <span class="lang-jp hidden">コンテンツ制作</span>
-          </h3>
-          <p class="mt-3 text-slate-600 text-sm leading-relaxed">
-            <span class="lang-en">We convert cultural appeal into measurable foot traffic through localized branding and viral digital storytelling.</span>
-            <span class="lang-jp hidden">現地に最適化されたブランディングとバイラル動画・SNS戦略により、ブランドの魅力を実際の来店・購買へと転換します。</span>
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services Section -->
-  <section id="services" class="py-20 lg:py-28 bg-brand-sand border-t border-emerald-900/10">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="max-w-3xl">
-        <p class="text-brand-green font-bold text-xs tracking-[0.2em] uppercase mb-3">CORE CAPABILITIES</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-forest">
-          <span class="lang-en">Three Integrated Pillars</span>
-          <span class="lang-jp hidden">3つの事業柱</span>
-        </h2>
-      </div>
-
-      <!-- 3 Pillars Summary -->
-      <div class="mt-12 grid lg:grid-cols-3 gap-8">
-        <!-- Pillar 1 -->
-        <div class="p-8 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
-          <span class="text-xs font-bold text-brand-green tracking-widest uppercase">PILLAR 01</span>
-          <h3 class="font-display text-2xl font-bold text-brand-forest mt-2">
-            <span class="lang-en">Marketing &amp; Consultation</span>
-            <span class="lang-jp hidden">マーケティング＆コンサルティング</span>
-          </h3>
-          <p class="mt-4 text-slate-600 text-sm leading-relaxed">
-            <span class="lang-en">We clear your path to the Las Vegas market with data-driven research, commercial site selection, targeted sales roadmaps, and cross-border partnership matchmaking.</span>
-            <span class="lang-jp hidden">データに基づく市場調査、商業物件の立地選定、ターゲット別販売戦略、および日米間のパートナーシップ構築により、ラスベガス市場への進出を強力に支援します。</span>
-          </p>
-          <ul class="mt-6 space-y-2.5 border-t border-emerald-900/10 pt-5 text-sm font-medium text-slate-700">
-            <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Market research and competitor analysis</span><span class="lang-jp hidden">市場調査および競合分析</span></li>
-            <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Marketing and sales strategy</span><span class="lang-jp hidden">マーケティング・販売戦略立案</span></li>
-            <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Partnership building</span><span class="lang-jp hidden">現地パートナーシップ構築</span></li>
-            <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Interpretation and translation</span><span class="lang-jp hidden">ビジネス通訳・翻訳サポート</span></li>
-          </ul>
-        </div>
-
-        <!-- Pillar 2 -->
-        <div class="p-8 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
-          <span class="text-xs font-bold text-brand-green tracking-widest uppercase">PILLAR 02</span>
-          <h3 class="font-display text-2xl font-bold text-brand-forest mt-2">
-            <span class="lang-en">Physical Hub Operations</span>
-            <span class="lang-jp hidden">フィジカルハブ運営</span>
-          </h3>
-          <p class="mt-4 text-slate-600 text-sm leading-relaxed">
-            <span class="lang-en">We anchor our local presence with flagship venues such as the Bluebird Mahjong Studio in Las Vegas. By managing our own physical spaces, we deliver proven, real-world expertise in venue operations, community building, and local brand engagement.</span>
-            <span class="lang-jp hidden">ラスベガスの旗艦拠点「Bluebird Mahjong Studio」をはじめとするリアル空間の自社運営を通じ、店舗マネジメント、コミュニティ形成、現地ブランド体験の実証済みノウハウを提供します。</span>
-          </p>
-          <ul class="mt-6 space-y-2.5 border-t border-emerald-900/10 pt-5 text-sm font-medium text-slate-700">
-            <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Flagship venue: Bluebird Mahjong Studio</span><span class="lang-jp hidden">旗艦拠点：Bluebird Mahjong Studio</span></li>
-            <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">10 professional auto-tables &amp; streaming</span><span class="lang-jp hidden">プロ仕様の全自動卓10台＆ライブ配信設備</span></li>
-            <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Community building &amp; event operations</span><span class="lang-jp hidden">コミュニティ構築・大会イベント運営</span></li>
-            <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Cultural Programming / Onboarding &amp; Workshops</span><span class="lang-jp hidden">文化体験プログラム・法人向けワークショップ</span></li>
-          </ul>
-        </div>
-
-        <!-- Pillar 3 -->
-        <div class="p-8 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
-          <span class="text-xs font-bold text-brand-green tracking-widest uppercase">PILLAR 03</span>
-          <h3 class="font-display text-2xl font-bold text-brand-forest mt-2">
-            <span class="lang-en">Content Creation</span>
-            <span class="lang-jp hidden">コンテンツ制作</span>
-          </h3>
-          <p class="mt-4 text-slate-600 text-sm leading-relaxed">
-            <span class="lang-en">We deliver full-spectrum creative services including website production, graphic &amp; brand design, commercial &amp; video production, and integrated social &amp; digital campaigns.</span>
-            <span class="lang-jp hidden">Webサイト制作、グラフィック・ブランドデザイン、コマーシャル映像制作、SNSデジタルキャンペーンまで、現地の心を掴むクリエイティブをワンストップで制作します。</span>
-          </p>
-          <ul class="mt-6 space-y-2.5 border-t border-emerald-900/10 pt-5 text-sm font-medium text-slate-700">
-            <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Website Production</span><span class="lang-jp hidden">Webサイト・LP制作</span></li>
-            <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Graphic &amp; Brand Design</span><span class="lang-jp hidden">グラフィック・ブランドデザイン</span></li>
-            <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Commercial &amp; Video Production</span><span class="lang-jp hidden">コマーシャル・プロモーション映像制作</span></li>
-            <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Social &amp; Digital Campaigns</span><span class="lang-jp hidden">SNS・デジタルキャンペーン運用</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Detailed Services Breakdown -->
-      <div class="mt-16 space-y-10">
-        <!-- Detail 1 -->
-        <div class="p-8 sm:p-10 rounded-2xl bg-white border border-emerald-900/10">
-          <h3 class="font-display text-2xl font-bold text-brand-forest border-b border-emerald-900/10 pb-4">
-            <span class="lang-en">Marketing &amp; Consultation — Capabilities</span>
-            <span class="lang-jp hidden">マーケティング＆コンサルティング — 詳細領域</span>
-          </h3>
-          <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
-            <div class="p-5 rounded-xl bg-brand-sand border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Market Research &amp; Analysis</span><span class="lang-jp hidden">市場調査・競合分析</span></h4>
-              <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">In-depth research to identify market needs, trends, and competitive landscapes in Las Vegas to craft winning strategies.</span><span class="lang-jp hidden">ラスベガス現地の消費者ニーズ、トレンド、競合環境を徹底的に調査・分析し、勝算の高い進出戦略を策定します。</span></p>
-            </div>
-            <div class="p-5 rounded-xl bg-brand-sand border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Marketing &amp; Sales Strategy</span><span class="lang-jp hidden">マーケティング・販売戦略</span></h4>
-              <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Clear audience targeting and actionable strategies across advertising, promotions, social media, and event planning.</span><span class="lang-jp hidden">明確なターゲット設定に基づき、広告、プロモーション、SNS、販路開拓まで実行可能なアクションプランを構築します。</span></p>
-            </div>
-            <div class="p-5 rounded-xl bg-brand-sand border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Partnership Building</span><span class="lang-jp hidden">パートナーシップ構築</span></h4>
-              <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Rigorous research and matchmaking of key business partners aligned with your company's strategic goals.</span><span class="lang-jp hidden">貴社の事業目標に合致する現地の有力企業、ディストリビューター、メディア等のリサーチとビジネスマッチングを行います。</span></p>
-            </div>
-            <div class="p-5 rounded-xl bg-brand-sand border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Interpretation &amp; Translation</span><span class="lang-jp hidden">通訳・翻訳サポート</span></h4>
-              <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Seamless cross-cultural communication with professional interpretation and translation for all business needs.</span><span class="lang-jp hidden">商談、現地視察、契約交渉からプロモーション文面のローカライズまで、日英バイリンガルで円滑なコミュニケーションを支えます。</span></p>
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <div id="page-home" class="page-view">
+      <!-- Hero Section (Rich Layered Emerald/Forest Gradient) -->
+      <section class="relative py-24 lg:py-36 bg-gradient-to-br from-[#031A14] via-brand-forest to-[#0D4A3A] text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_top_right,_#10B981_0%,_transparent_55%)]"></div>
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_bottom_left,_#047857_0%,_transparent_50%)]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <div>
+            <p class="text-emerald-300 font-semibold text-xs tracking-[0.2em] uppercase mb-4">LAS VEGAS × JAPAN BUSINESS DEVELOPMENT</p>
+            <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl sm:whitespace-nowrap font-extrabold tracking-tight leading-tight">
+              <span class="lang-en">Bridging Japan and Las Vegas</span>
+              <span class="lang-jp hidden">日本とラスベガスを繋ぐ架け橋</span>
+            </h1>
+            <p class="mt-4 text-xl sm:text-2xl text-emerald-200 font-medium max-w-3xl">
+              <span class="lang-en">A Gateway to Growth, Culture, and Connection.</span>
+              <span class="lang-jp hidden">成長・文化・ビジネスを結びつけるゲートウェイ</span>
+            </p>
+            <p class="mt-6 text-emerald-50/85 text-base sm:text-lg leading-relaxed max-w-3xl">
+              <span class="lang-en">Our mission is to bridge the gap between Japan and Las Vegas, enriching the world by facilitating Japanese companies' entry into the Vegas market, fostering connections between local businesses, and promoting Japanese culture and subcultures to Las Vegas.</span>
+              <span class="lang-jp hidden">私たちのミッションは、日本とラスベガスの架け橋となり、日本企業のラスベガス市場参入の支援、現地企業とのビジネスネットワーク構築、そして日本の魅力ある文化・サブカルチャーの発信を通じて社会に新たな価値を創造することです。</span>
+            </p>
+            <div class="mt-10 flex flex-wrap gap-4">
+              <a href="#services" onclick="navigateTo('services', event)" class="px-6 py-3.5 rounded-lg bg-gradient-to-r from-brand-green to-brand-mint hover:from-brand-emerald hover:to-emerald-400 text-white font-semibold text-sm transition shadow-lg shadow-emerald-950/60">
+                <span class="lang-en">Explore Services →</span><span class="lang-jp hidden">事業内容を見る →</span>
+              </a>
+              <a href="#work" onclick="navigateTo('work', event)" class="px-6 py-3.5 rounded-lg border border-emerald-400/40 bg-white/5 hover:border-emerald-300 hover:bg-white/10 text-white font-semibold text-sm transition backdrop-blur-sm">
+                <span class="lang-en">View Case Studies →</span><span class="lang-jp hidden">実績・事例を見る →</span>
+              </a>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Detail 2 -->
-        <div class="p-8 sm:p-10 rounded-2xl bg-white border border-emerald-900/10">
-          <h3 class="font-display text-2xl font-bold text-brand-forest border-b border-emerald-900/10 pb-4">
-            <span class="lang-en">Physical Hub Operations — Infrastructure</span>
-            <span class="lang-jp hidden">フィジカルハブ運営 — 拠点・インフラ詳細</span>
-          </h3>
-          <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
-            <div class="p-5 rounded-xl bg-brand-sand border border-emerald-900/10">
-              <span class="inline-block text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded bg-brand-forest text-white mb-2">FLAGSHIP VENUE</span>
-              <h4 class="font-display font-bold text-brand-forest text-base">Bluebird Mahjong Studio</h4>
-              <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Serves as our flagship Vegas venue designed for cultural engagement, corporate &amp; private group events, and community gatherings.</span><span class="lang-jp hidden">文化交流、法人・グループ向けイベント、コミュニティの集いの場として設計されたラスベガスの自社旗艦スタジオです。</span></p>
-            </div>
-            <div class="p-5 rounded-xl bg-brand-sand border border-emerald-900/10">
-              <span class="inline-block text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded bg-brand-forest text-white mb-2">10 AUTO-TABLES</span>
-              <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Tables &amp; Streaming</span><span class="lang-jp hidden">最新設備＆ライブ配信</span></h4>
-              <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Equipped with 10 professional auto-tables, including 1 dedicated setup for high-definition match streaming.</span><span class="lang-jp hidden">日本製プロ仕様の全自動麻雀卓10台と、高画質ライブ配信専用の撮影・実況システムを完備しています。</span></p>
-            </div>
-            <div class="p-5 rounded-xl bg-brand-sand border border-emerald-900/10">
-              <span class="inline-block text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded bg-brand-forest text-white mb-2">40+ PLAYER CAPACITY</span>
-              <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Community &amp; Events</span><span class="lang-jp hidden">コミュニティ＆大会運営</span></h4>
-              <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Proven track record hosting major tournaments like World Riichi League, regular leagues, and meetups.</span><span class="lang-jp hidden">40名以上を収容し、World Riichi League等の主要大会や定期リーグ戦、交流イベントを継続的に主催しています。</span></p>
-            </div>
-            <div class="p-5 rounded-xl bg-brand-sand border border-emerald-900/10">
-              <span class="inline-block text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded bg-brand-forest text-white mb-2">GROUP &amp; CORPORATE</span>
-              <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Curated Group Programs</span><span class="lang-jp hidden">体験プログラム・法人企画</span></h4>
-              <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Tailored group sessions, introductory workshops, and team-building programs designed for diverse audiences and skill levels.</span><span class="lang-jp hidden">初心者向けワークショップから企業のチームビルディングまで、多様な層を取り込み顧客定着を生むプログラムを運営します。</span></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Detail 3 -->
-        <div class="p-8 sm:p-10 rounded-2xl bg-white border border-emerald-900/10">
-          <h3 class="font-display text-2xl font-bold text-brand-forest border-b border-emerald-900/10 pb-4">
-            <span class="lang-en">Content Creation — Creative Suite</span>
-            <span class="lang-jp hidden">コンテンツ制作 — 制作メニュー詳細</span>
-          </h3>
-          <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
-            <div class="p-5 rounded-xl bg-brand-sand border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Website Production</span><span class="lang-jp hidden">Webサイト制作</span></h4>
-              <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Custom website design, landing page creation, UI/UX optimization, and web content management.</span><span class="lang-jp hidden">米国市場に最適化されたコーポレートサイト、ランディングページの設計・開発、UI/UX改善および運用管理を行います。</span></p>
-            </div>
-            <div class="p-5 rounded-xl bg-brand-sand border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Branding &amp; Visuals</span><span class="lang-jp hidden">ブランディング＆デザイン</span></h4>
-              <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Key visual design, marketing collateral, localized brand identity, and custom Japanese-styled typography.</span><span class="lang-jp hidden">キービジュアル、店頭ディスプレイ、販促ツールなど、日本の美意識を現地消費者に響く形へとローカライズします。</span></p>
-            </div>
-            <div class="p-5 rounded-xl bg-brand-sand border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Commercial &amp; Video</span><span class="lang-jp hidden">コマーシャル＆映像制作</span></h4>
-              <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">High-quality promo videos, brand documentaries, event recap videos, and digital ad content creation.</span><span class="lang-jp hidden">高品質なプロモーション動画、ブランドドキュメンタリー、イベント記録映像、デジタル広告用クリエイティブを制作します。</span></p>
-            </div>
-            <div class="p-5 rounded-xl bg-brand-sand border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Social &amp; Digital Campaigns</span><span class="lang-jp hidden">SNS・デジタルキャンペーン</span></h4>
-              <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Short-form vertical video (Reels), localized copy, community management, and campaign assets.</span><span class="lang-jp hidden">ショート縦型動画（Reels等）の企画撮影、現地向けコピーライティング、コミュニティ運営を通じて実店舗への送客を加速します。</span></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Our Work Section -->
-  <section id="work" class="py-20 lg:py-28 bg-white border-t border-emerald-900/10">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <p class="text-brand-green font-bold text-xs tracking-[0.2em] uppercase mb-3">PROVEN TRACK RECORD</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-forest">
-            <span class="lang-en">Our Work</span>
-            <span class="lang-jp hidden">導入実績・ケーススタディ</span>
+      <!-- Positioning Statement (Subtle Sage-to-White Gradient) -->
+      <section class="py-20 lg:py-24 bg-gradient-to-b from-brand-sand via-[#F6FAF7] to-white border-b border-emerald-900/10">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+          <p class="text-brand-green font-bold text-xs tracking-[0.2em] uppercase mb-3">OUR ECOSYSTEM</p>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl md:whitespace-nowrap font-bold text-brand-forest leading-tight">
+            <span class="lang-en">Unlocking the Las Vegas Market for Japanese Enterprise.</span>
+            <span class="lang-jp hidden">日本企業のラスベガス市場参入と現地定着を実現</span>
           </h2>
-        </div>
-        <p class="text-xs text-slate-500">
-          <span class="lang-en">*Client names are listed by industry/overview for confidentiality reasons.</span>
-          <span class="lang-jp hidden">※守秘義務のため、クライアント名は業種・プロジェクト概要にて記載しております。</span>
-        </p>
-      </div>
-
-      <!-- Case 01-03 Summary Cards -->
-      <div class="mt-12 grid lg:grid-cols-3 gap-8">
-        <!-- Case 01 -->
-        <div class="p-8 rounded-2xl bg-brand-sand border border-emerald-900/10 flex flex-col justify-between">
-          <div>
-            <div class="text-xs font-bold tracking-widest text-brand-green uppercase">CASE 01 | Marketing &amp; Consultation</div>
-            <h3 class="font-display text-xl font-bold text-brand-forest mt-2">
-              <span class="lang-en">Market Entry &amp; Expansion Consulting</span>
-              <span class="lang-jp hidden">ラスベガス市場参入・事業拡大コンサルティング</span>
-            </h3>
-            <div class="mt-5 space-y-3 text-sm text-slate-600">
-              <p><strong class="text-brand-forest">Key Focus:</strong> <span class="lang-en">Go-to-market strategy, local partnership building, and cross-cultural business support.</span><span class="lang-jp hidden">市場参入戦略（GTM）、現地パートナー提携、クロスカルチャー事業支援</span></p>
-              <p><strong class="text-brand-forest">Scope:</strong> <span class="lang-en">Local market and competitor analysis, site selection consulting, sales strategy, and strategic partner matchmaking.</span><span class="lang-jp hidden">現地市場・競合分析、商業立地選定コンサルティング、販売戦略策定、パートナーマッチング</span></p>
-              <p><strong class="text-brand-forest">Track Record:</strong> <span class="lang-en">Accelerated local customer acquisition and established a sustainable market foothold in Las Vegas.</span><span class="lang-jp hidden">現地顧客の獲得スピードを加速させ、ラスベガス市場における持続可能な事業基盤を確立。</span></p>
-            </div>
-          </div>
-          <a href="#case-01-detail" class="mt-8 block text-center py-2.5 px-4 rounded-lg border border-brand-forest text-brand-forest hover:bg-brand-forest hover:text-white font-semibold text-xs uppercase tracking-wider transition">
-            <span class="lang-en">Read Detailed Case Study ↓</span><span class="lang-jp hidden">詳細実績を見る ↓</span>
-          </a>
-        </div>
-
-        <!-- Case 02 -->
-        <div class="p-8 rounded-2xl bg-brand-sand border border-emerald-900/10 flex flex-col justify-between">
-          <div>
-            <div class="text-xs font-bold tracking-widest text-brand-green uppercase">CASE 02 | Physical Hub Operations</div>
-            <h3 class="font-display text-xl font-bold text-brand-forest mt-2">
-              <span class="lang-en">Business Establishment &amp; Operations</span>
-              <span class="lang-jp hidden">フラッグシップ拠点の立ち上げ・運営マネジメント</span>
-            </h3>
-            <div class="mt-5 space-y-3 text-sm text-slate-600">
-              <p><strong class="text-brand-forest">Key Focus:</strong> <span class="lang-en">Full-scale venue management, active league/tournament operations, and local community building.</span><span class="lang-jp hidden">実店舗のフルスケール運営、定期リーグ・大会開催、ローカルコミュニティ構築</span></p>
-              <p><strong class="text-brand-forest">Scope:</strong> <span class="lang-en">Studio buildout and branding, 10 professional auto-table &amp; streaming setup, daily operations, and structured player programming.</span><span class="lang-jp hidden">スタジオ設計・ブランディング、全自動卓10台＆配信設備の導入、日常運営、体験プログラム企画</span></p>
-              <p><strong class="text-brand-forest">Track Record:</strong> <span class="lang-en">Established Las Vegas’s premier Riichi mahjong hub with a 40+ player capacity, hosting recurring competitive leagues, tournaments, and vibrant community gatherings.</span><span class="lang-jp hidden">40名以上収容のラスベガス最大級リーチ麻雀ハブを確立し、定期リーグ戦や国際大会を継続開催。</span></p>
-            </div>
-          </div>
-          <a href="#case-02-detail" class="mt-8 block text-center py-2.5 px-4 rounded-lg border border-brand-forest text-brand-forest hover:bg-brand-forest hover:text-white font-semibold text-xs uppercase tracking-wider transition">
-            <span class="lang-en">Read Detailed Case Study ↓</span><span class="lang-jp hidden">詳細実績を見る ↓</span>
-          </a>
-        </div>
-
-        <!-- Case 03 -->
-        <div class="p-8 rounded-2xl bg-brand-sand border border-emerald-900/10 flex flex-col justify-between">
-          <div>
-            <div class="text-xs font-bold tracking-widest text-brand-green uppercase">CASE 03 | Content Creation</div>
-            <h3 class="font-display text-xl font-bold text-brand-forest mt-2">
-              <span class="lang-en">Brand Awareness &amp; Growth</span>
-              <span class="lang-jp hidden">ブランド認知拡大・デジタルグロース支援</span>
-            </h3>
-            <div class="mt-5 space-y-3 text-sm text-slate-600">
-              <p><strong class="text-brand-forest">Key Focus:</strong> <span class="lang-en">Visual storytelling, brand positioning &amp; targeted SNS marketing.</span><span class="lang-jp hidden">ビジュアルストーリーテリング、ブランドポジショニング、SNSマーケティング</span></p>
-              <p><strong class="text-brand-forest">Scope:</strong> <span class="lang-en">Visual identity, localized brand positioning, and high-engagement social media campaigns.</span><span class="lang-jp hidden">ビジュアルアイデンティティ設計、現地向けブランド構築、高エンゲージメントSNSキャンペーン</span></p>
-              <p><strong class="text-brand-forest">Track Record:</strong> <span class="lang-en">Expanded local brand awareness, boosted signature menu demand, and drove consistent online-to-offline foot traffic.</span><span class="lang-jp hidden">現地でのブランド認知度を飛躍的に高め、看板メニューの需要拡大とオンラインから実店舗への継続的な来店（O2O）を実現。</span></p>
-            </div>
-          </div>
-          <a href="#case-03-detail" class="mt-8 block text-center py-2.5 px-4 rounded-lg border border-brand-forest text-brand-forest hover:bg-brand-forest hover:text-white font-semibold text-xs uppercase tracking-wider transition">
-            <span class="lang-en">Read Detailed Case Study ↓</span><span class="lang-jp hidden">詳細実績を見る ↓</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Detailed Case Studies -->
-      <div class="mt-16 space-y-10">
-        <!-- Case 01 Detail -->
-        <div id="case-01-detail" class="p-8 sm:p-10 rounded-2xl bg-brand-sand border border-emerald-900/10">
-          <div class="text-xs font-bold tracking-widest text-brand-green uppercase">CASE 01 | MARKETING &amp; CONSULTATION</div>
-          <h3 class="font-display text-2xl font-bold text-brand-forest mt-1">
-            <span class="lang-en">Market Entry &amp; Expansion Consulting — Execution Details</span>
-            <span class="lang-jp hidden">ラスベガス市場参入・事業拡大コンサルティング — 実行詳細</span>
-          </h3>
-          <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-            <span class="lang-en">Our Marketing &amp; Consultation pillar empowers Japanese enterprises and hospitality brands to establish a sustainable foothold in Las Vegas. From granular market research and commercial site selection to structured multi-phase marketing roadmaps and local partnership matchmaking, we bridge cultural and operational gaps to turn market entry into measurable business growth.</span>
-            <span class="lang-jp hidden">日系企業やホスピタリティブランドがラスベガスで確かな足場を築くため、精緻な市場調査や商業物件の立地選定から、段階的なマーケティング実行計画（WBS）の策定、現地パートナーとの提携まで一気通貫で支援しました。</span>
+          <p class="mt-6 text-slate-600 text-base sm:text-lg leading-relaxed max-w-4xl mx-auto">
+            <span class="lang-en">As a premier global hub for hospitality and entertainment, Las Vegas offers unmatched opportunities for expansion. Unlike traditional agencies that only advise from afar, we provide an integrated growth ecosystem—combining data-driven market strategy, hands-on physical venue operations, and localized digital storytelling to turn market entry into lasting local traction.</span>
+            <span class="lang-jp hidden">ホスピタリティとエンターテインメントの世界的中心地であるラスベガスには、比類なき事業拡大のチャンスが広がっています。遠隔から助言するだけの従来の代理店とは異なり、私たちは「データに基づく市場戦略」「自社でのリアル拠点運営」「現地消費者に刺さるデジタル発信」を融合させた統合型グロース・エコシステムを提供し、市場参入を確かな事業成長へと導きます。</span>
           </p>
-          <div class="mt-6 grid md:grid-cols-3 gap-6 text-sm text-slate-700">
-            <div class="p-5 rounded-xl bg-white border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest uppercase text-xs tracking-wider mb-3">DATA-DRIVEN MARKET ENTRY &amp; SITE SELECTION</h4>
-              <ul class="space-y-2.5">
-                <li>• <strong>Strategic Site &amp; Trade Area Analysis:</strong> Evaluated high-traffic Las Vegas retail corridors, foot traffic dynamics, and competitive landscapes to identify optimal brick-and-mortar locations aligned with client demographics.</li>
-                <li>• <strong>Structured Multi-Phase Execution Roadmap:</strong> Built comprehensive Work Breakdown Structure (WBS) schedules integrating social media rollouts, local reputation management, delivery campaigns, and in-store promotional calendars.</li>
-              </ul>
-            </div>
-            <div class="p-5 rounded-xl bg-white border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest uppercase text-xs tracking-wider mb-3">TARGETED SALES STRATEGY &amp; CHANNEL ACTIVATION</h4>
-              <ul class="space-y-2.5">
-                <li>• <strong>Multi-Segment Audience Targeting:</strong> Segmented the Las Vegas consumer market into high-potential buyer personas.</li>
-                <li>• <strong>Omnichannel Retail &amp; Partner Distribution:</strong> Mapped and executed targeted sales channels across Chinatown specialty storefronts, Japanese supermarkets, and local retail/entertainment venues—leveraging localized influencer buzz and digital campaigns to convert brand awareness directly into point-of-sale revenue.</li>
-              </ul>
-            </div>
-            <div class="p-5 rounded-xl bg-white border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest uppercase text-xs tracking-wider mb-3">STRATEGIC PARTNERSHIPS &amp; ECOSYSTEM INTEGRATION</h4>
-              <ul class="space-y-2.5">
-                <li>• <strong>Cross-Border &amp; Local Matchmaking:</strong> Connected Japanese brands with key Las Vegas industry partners, major event platforms, and local media networks to accelerate brand credibility and customer acquisition.</li>
-                <li>• <strong>Bilingual Business &amp; Community Advocacy:</strong> Facilitated seamless cross-cultural negotiations, regulatory coordination, and official recognition within Las Vegas’s business and civic community.</li>
-              </ul>
-            </div>
-          </div>
         </div>
+      </section>
 
-        <!-- Case 02 Detail -->
-        <div id="case-02-detail" class="p-8 sm:p-10 rounded-2xl bg-brand-sand border border-emerald-900/10">
-          <div class="text-xs font-bold tracking-widest text-brand-green uppercase">CASE 02 | PHYSICAL HUB OPERATIONS</div>
-          <h3 class="font-display text-2xl font-bold text-brand-forest mt-1">
-            <span class="lang-en">Bluebird Mahjong Studio — Execution Details</span>
-            <span class="lang-jp hidden">Bluebird Mahjong Studio — 拠点運営・コミュニティ構築詳細</span>
-          </h3>
-          <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-            <span class="lang-en">One of our core pillars is anchoring local cultural and business presence through hands-on physical hub operations—spanning venue buildout, equipment sourcing, daily management, community building, and live broadcast production. We are proud to showcase our flagship Las Vegas venue, Bluebird Mahjong Studio, which serves as the premier hub for Japanese Riichi mahjong and local cultural connection.</span>
-            <span class="lang-jp hidden">自社旗艦拠点「Bluebird Mahjong Studio」の立ち上げから日常運営までを手掛け、内装設計、機材調達、スタッフ管理、リーグ運営、ライブ配信を通じて、ラスベガスにおける日本文化とコミュニティの確固たる拠点を構築しました。</span>
-          </p>
-          <div class="mt-6 grid md:grid-cols-3 gap-6 text-sm text-slate-700">
-            <div class="p-5 rounded-xl bg-white border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest uppercase text-xs tracking-wider mb-3">STATE-OF-THE-ART VENUE &amp; EQUIPMENT SETUP</h4>
-              <ul class="space-y-2.5">
-                <li>• <strong>Flagship Studio Buildout:</strong> Designed and outfitted a dedicated 40+ player capacity venue in Las Vegas, complete with custom studio branding, ergonomic tournament seating, and 10 professional Japanese automatic mahjong tables.</li>
-                <li>• <strong>Live Broadcast &amp; Streaming Infrastructure:</strong> Integrated a dedicated high-definition streaming table setup to capture live matches and commentary, connecting our local Las Vegas community with global Riichi mahjong audiences.</li>
-              </ul>
-            </div>
-            <div class="p-5 rounded-xl bg-white border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest uppercase text-xs tracking-wider mb-3">LEAGUE &amp; TOURNAMENT OPERATIONS</h4>
-              <ul class="space-y-2.5">
-                <li>• <strong>Structured Competitive Play:</strong> Managing end-to-end operations for recurring weekly leagues and major tournaments—including synchronized digital match timers, live scoring systems, and regulated floor management.</li>
-                <li>• <strong>Proven Event Execution:</strong> Successfully hosting large-scale competitive gatherings and official league events that maintain high standards of fairness, hospitality, and operational reliability.</li>
-              </ul>
-            </div>
-            <div class="p-5 rounded-xl bg-white border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest uppercase text-xs tracking-wider mb-3">COMMUNITY &amp; ONBOARDING PROGRAMS</h4>
-              <ul class="space-y-2.5">
-                <li>• <strong>Structured Onboarding &amp; Engagement:</strong> Designing accessible introductory workshops and structured group programs that lower entry barriers for newcomers and drive long-term audience retention.</li>
-                <li>• <strong>Thriving Local Ecosystem:</strong> Cultivating a welcoming, high-retention community hub that brings together local residents, visiting players, and cultural enthusiasts—turning a physical venue into a vibrant gathering space.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Case 03 Detail -->
-        <div id="case-03-detail" class="p-8 sm:p-10 rounded-2xl bg-brand-sand border border-emerald-900/10">
-          <div class="text-xs font-bold tracking-widest text-brand-green uppercase">CASE 03 | CONTENT CREATION</div>
-          <h3 class="font-display text-2xl font-bold text-brand-forest mt-1">
-            <span class="lang-en">Brand Awareness &amp; Growth — Execution Details</span>
-            <span class="lang-jp hidden">ブランド認知拡大・デジタルグロース支援 — 実行詳細</span>
-          </h3>
-          <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-            <span class="lang-en">Our Content Creation pillar transforms authentic Japanese hospitality and cultural experiences into compelling digital stories that resonate with local and global audiences. From localized brand identity and promotional graphics to short-form video production and data-driven social campaigns, we help businesses build recognizable brands and convert online engagement into measurable foot traffic.</span>
-            <span class="lang-jp hidden">日本の本格的なホスピタリティや文化体験を、現地および世界中の消費者に響くデジタルストーリーへと昇華。店頭ビジュアルからショート動画制作、データ駆動型のSNS運用まで手掛け、オンラインの反響を実際の来店数へと転換しました。</span>
-          </p>
-          <div class="mt-6 grid md:grid-cols-2 gap-6 text-sm text-slate-700">
-            <div class="p-5 rounded-xl bg-white border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest uppercase text-xs tracking-wider mb-3">LOCALIZED BRAND IDENTITY &amp; VISUAL STORYTELLING</h4>
-              <ul class="space-y-2.5">
-                <li>• <strong>Storefront &amp; In-Venue Branding:</strong> Designed cohesive visual identities, welcoming storefront displays, and custom promotional graphics—tailoring Japanese aesthetic sensibilities to appeal directly to Las Vegas consumers.</li>
-                <li>• <strong>Signature Product &amp; Event Visuals:</strong> Produced high-impact food photography and custom promotional key visuals for tournaments and specialty offerings, elevating brand positioning and driving consumer curiosity.</li>
-              </ul>
-            </div>
-            <div class="p-5 rounded-xl bg-white border border-emerald-900/10">
-              <h4 class="font-display font-bold text-brand-forest uppercase text-xs tracking-wider mb-3">HIGH-ENGAGEMENT SOCIAL MEDIA &amp; VIDEO CAMPAIGNS</h4>
-              <ul class="space-y-2.5">
-                <li>• <strong>Viral Short-Form Video Production:</strong> Conceptualized, filmed, and edited localized vertical videos (Reels) and digital campaign assets—achieving breakout organic reach with individual videos generating up to <strong>2.6M views</strong> alongside consistent five-figure engagement.</li>
-                <li>• <strong>Online-to-Offline Growth Conversion:</strong> Paired targeted social media storytelling with localized copy and community management to boost signature menu demand and drive steady in-store customer visits.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Company & About Us Section (100% Unified Forest & Emerald Green Theme) -->
-  <section id="company" class="py-20 lg:py-28 bg-brand-sand border-t border-emerald-900/10">
-    <div class="max-w-7xl mx-auto px-6">
-      <p class="text-brand-green font-bold text-xs tracking-[0.2em] uppercase mb-2">ABOUT US</p>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-forest">
-        <span class="lang-en">How it began.</span>
-        <span class="lang-jp hidden">私たちの歩み（How it began.）</span>
-      </h2>
-
-      <!-- How it began Card (Logo + OUR STORY + 2018 / 2023 / 2026 Timeline) -->
-      <div class="mt-10 bg-white rounded-2xl p-8 sm:p-12 border border-emerald-900/10 shadow-sm">
-        <div class="grid lg:grid-cols-12 gap-10 items-center">
-          <!-- Brand Emblem Box (Unified Forest & Emerald Green) -->
-          <div class="lg:col-span-5 bg-brand-sand rounded-xl p-8 border border-emerald-900/10 flex flex-col items-center justify-center text-center">
-            <svg class="w-64 h-28" viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M10 42 H105 L95 54 H25 Z" fill="#047857"/>
-              <path d="M35 60 H95 L90 70 H45 Z" fill="#047857"/>
-              <path d="M55 76 H95 L92 85 H65 Z" fill="#047857"/>
-              <path d="M310 42 H215 L225 54 H295 Z" fill="#047857"/>
-              <path d="M285 60 H225 L230 70 H275 Z" fill="#047857"/>
-              <path d="M265 76 H225 L228 85 H255 Z" fill="#047857"/>
-              <circle cx="160" cy="64" r="52" stroke="#047857" stroke-width="11" fill="white"/>
-              <text x="160" y="81" text-anchor="middle" fill="#062C22" font-family="Georgia, serif" font-size="52" font-weight="bold">J</text>
-            </svg>
-            <div class="mt-3 font-display font-bold text-xl sm:text-2xl text-brand-forest tracking-tight">JPN-Entertainment-LLC</div>
-            <div class="mt-1 font-medium text-xs sm:text-sm text-brand-green tracking-wide">Bridging Japan and Las Vegas</div>
-          </div>
-
-          <!-- OUR STORY Text -->
-          <div class="lg:col-span-7">
-            <p class="text-brand-green font-bold text-xs tracking-[0.2em] uppercase">OUR STORY</p>
-            <p class="mt-4 text-slate-700 text-base sm:text-lg leading-relaxed">
-              <span class="lang-en">JPN Entertainment LLC was founded in 2023 by Art Hirano. With a background spanning both the United States and Japan, Art developed a deep understanding of both cultures. During visits to Las Vegas beginning in 2018, he was captivated by the city's vibrant energy and saw an opportunity to introduce authentic Japanese experiences. That vision became JPN Entertainment LLC.</span>
-              <span class="lang-jp hidden">JPN Entertainment LLCは2023年、平野アート（Art Hirano）によって設立されました。日米双方でのバックグラウンドを持つ平野は、両国の文化に対する深い理解を培い、2018年よりラスベガスを訪れる中でこの街の圧倒的なエネルギーと可能性に魅了されました。「本物の日本体験とビジネスをラスベガスへ届けたい」というそのビジョンから、JPN Entertainment LLCが誕生しました。</span>
-            </p>
-          </div>
-        </div>
-
-        <!-- 3-Column Timeline: 2018 / 2023 / 2026 -->
-        <div class="mt-12 pt-8 border-t border-emerald-900/10 grid md:grid-cols-3 gap-8">
-          <div class="p-6 rounded-xl bg-brand-sand/60 border border-emerald-900/10">
-            <div class="font-display font-extrabold text-3xl text-brand-green">2018</div>
-            <p class="mt-3 text-slate-600 text-sm leading-relaxed">
-              <span class="lang-en">Art Hirano begins visiting Las Vegas and is captivated by the city's energy.</span>
-              <span class="lang-jp hidden">平野アートがラスベガスへの渡航を開始し、都市の持つ活気とビジネスチャンスに魅了される。</span>
-            </p>
-          </div>
-
-          <div class="p-6 rounded-xl bg-brand-sand/60 border border-emerald-900/10">
-            <div class="font-display font-extrabold text-3xl text-brand-green">2023</div>
-            <p class="mt-3 text-slate-600 text-sm leading-relaxed">
-              <span class="lang-en">JPN Entertainment LLC is founded to introduce authentic Japanese experiences.</span>
-              <span class="lang-jp hidden">本格的な日本体験と日米ビジネスの架け橋となるべく、JPN Entertainment LLCを設立。</span>
-            </p>
-          </div>
-
-          <div class="p-6 rounded-xl bg-brand-sage border border-brand-green/30">
-            <div class="font-display font-extrabold text-3xl text-brand-forest">2026</div>
-            <p class="mt-3 text-slate-700 text-sm leading-relaxed">
-              <span class="lang-en">Launched Bluebird Mahjong Studio, establishing Las Vegas's premier Japanese Riichi mahjong hub. Operating an integrated growth platform bridging Japanese enterprises and Las Vegas through strategy, flagship venues, and digital storytelling.</span>
-              <span class="lang-jp hidden">ラスベガス最大級の日本式リーチ麻雀拠点「Bluebird Mahjong Studio」を開設。戦略・リアル拠点・デジタル発信を統合したグロース・プラットフォームを展開。</span>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Leadership Profiles -->
-      <div class="mt-20">
-        <p class="text-brand-green font-bold text-xs tracking-[0.2em] uppercase">LEADERSHIP</p>
-        <h3 class="font-display text-3xl font-bold text-brand-forest mt-1">
-          <span class="lang-en">Executive Team</span>
-          <span class="lang-jp hidden">経営陣プロフィール</span>
-        </h3>
-
-        <div class="mt-8 space-y-8">
-          <!-- Art Hirano -->
-          <div class="rounded-2xl bg-gradient-to-br from-brand-forest to-brand-deep text-white p-8 sm:p-10 shadow-lg border border-emerald-800/40 grid lg:grid-cols-12 gap-8 items-start">
-            <div class="lg:col-span-5">
-              <div class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-brand-emerald text-white font-display font-bold text-lg">AH</div>
-              <h4 class="font-display text-3xl font-bold text-white mt-4">Art Hirano</h4>
-              <p class="text-xs font-bold tracking-wider text-emerald-300 uppercase mt-2">
-                <span class="lang-en">FOUNDER &amp; MANAGING MEMBER</span>
-                <span class="lang-jp hidden">代表取締役（FOUNDER &amp; MANAGING MEMBER）</span>
+      <!-- Integrated Growth Engine -->
+      <section class="py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="max-w-3xl">
+              <p class="text-brand-green font-bold text-xs tracking-[0.2em] uppercase mb-3">OUR INTEGRATED GROWTH ENGINE</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-forest">
+                <span class="lang-en">From Market Strategy to Local Traction</span>
+                <span class="lang-jp hidden">戦略立案から現地での顧客定着まで一気通貫で支援</span>
+              </h2>
+              <p class="mt-4 text-slate-600 text-base sm:text-lg">
+                <span class="lang-en">We bridge the gap between strategy and execution by operating three pillars in-house:</span>
+                <span class="lang-jp hidden">戦略と現場実行のギャップを埋めるため、3つの専門機能をすべて自社内に保有しています：</span>
               </p>
-              <div class="mt-2 space-y-0.5 text-xs font-medium text-emerald-100/80">
-                <p>JPN Entertainment LLC</p>
-                <p>JPN Entertainment LLC - Series A</p>
+            </div>
+            <a href="#services" onclick="navigateTo('services', event)" class="text-sm font-bold text-brand-green hover:text-brand-forest transition">
+              <span class="lang-en">All Services Details →</span><span class="lang-jp hidden">サービス詳細ページへ →</span>
+            </a>
+          </div>
+
+          <div class="mt-12 grid md:grid-cols-3 gap-8">
+            <div onclick="navigateTo('services', event)" class="cursor-pointer p-8 rounded-2xl bg-gradient-to-br from-brand-sand via-white to-emerald-50/60 border border-emerald-900/15 hover:border-brand-green hover:shadow-lg hover:shadow-emerald-950/5 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="font-display font-extrabold text-2xl bg-gradient-to-r from-brand-forest to-brand-emerald bg-clip-text text-transparent">01</span>
+                  <span class="text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded bg-gradient-to-r from-emerald-100 to-teal-50 text-brand-forest border border-emerald-800/10">STRATEGY</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-brand-forest">
+                  <span class="lang-en">Marketing &amp; Consultation</span>
+                  <span class="lang-jp hidden">マーケティング＆コンサルティング</span>
+                </h3>
+                <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                  <span class="lang-en">We map your path to market through granular research, site selection, and strategic local partnerships.</span>
+                  <span class="lang-jp hidden">綿密な市場調査、最適な商業立地選定、現地有力パートナーとの提携構築により、市場参入のロードマップを描きます。</span>
+                </p>
+              </div>
+              <div class="mt-6 text-xs font-bold text-brand-green uppercase tracking-wider">Learn More →</div>
+            </div>
+
+            <div onclick="navigateTo('services', event)" class="cursor-pointer p-8 rounded-2xl bg-gradient-to-br from-brand-sand via-white to-emerald-50/60 border border-emerald-900/15 hover:border-brand-green hover:shadow-lg hover:shadow-emerald-950/5 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="font-display font-extrabold text-2xl bg-gradient-to-r from-brand-forest to-brand-emerald bg-clip-text text-transparent">02</span>
+                  <span class="text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded bg-gradient-to-r from-emerald-100 to-teal-50 text-brand-forest border border-emerald-800/10">VALIDATION</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-brand-forest">
+                  <span class="lang-en">Physical Hub Operations</span>
+                  <span class="lang-jp hidden">フィジカルハブ運営</span>
+                </h3>
+                <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                  <span class="lang-en">We prove what works on the ground by operating our own flagship Las Vegas venues and active communities.</span>
+                  <span class="lang-jp hidden">ラスベガスで自社旗艦拠点とアクティブなコミュニティを直接運営することで、机上の空論ではない現場の集客・運営ノウハウを実証しています。</span>
+                </p>
+              </div>
+              <div class="mt-6 text-xs font-bold text-brand-green uppercase tracking-wider">Learn More →</div>
+            </div>
+
+            <div onclick="navigateTo('services', event)" class="cursor-pointer p-8 rounded-2xl bg-gradient-to-br from-brand-sand via-white to-emerald-50/60 border border-emerald-900/15 hover:border-brand-green hover:shadow-lg hover:shadow-emerald-950/5 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-4">
+                  <span class="font-display font-extrabold text-2xl bg-gradient-to-r from-brand-forest to-brand-emerald bg-clip-text text-transparent">03</span>
+                  <span class="text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded bg-gradient-to-r from-emerald-100 to-teal-50 text-brand-forest border border-emerald-800/10">AMPLIFICATION</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-brand-forest">
+                  <span class="lang-en">Content Creation</span>
+                  <span class="lang-jp hidden">コンテンツ制作</span>
+                </h3>
+                <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                  <span class="lang-en">We convert cultural appeal into measurable foot traffic through localized branding and viral digital storytelling.</span>
+                  <span class="lang-jp hidden">現地に最適化されたブランディングとバイラル動画・SNS戦略により、ブランドの魅力を実際の来店・購買へと転換します。</span>
+                </p>
+              </div>
+              <div class="mt-6 text-xs font-bold text-brand-green uppercase tracking-wider">Learn More →</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 2: SERVICES ==================== -->
+    <div id="page-services" class="page-view hidden">
+      <section class="relative py-16 bg-gradient-to-br from-[#031A14] via-brand-forest to-[#0D4A3A] text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_top_right,_#10B981_0%,_transparent_60%)]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <p class="text-emerald-300 font-bold text-xs tracking-[0.2em] uppercase mb-2">CORE CAPABILITIES</p>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold">
+            <span class="lang-en">Three Integrated Pillars</span>
+            <span class="lang-jp hidden">3つの事業柱</span>
+          </h1>
+          <p class="mt-4 text-emerald-100/85 max-w-2xl text-base sm:text-lg">
+            <span class="lang-en">End-to-end capabilities tailored for Japanese enterprises expanding into Las Vegas.</span>
+            <span class="lang-jp hidden">ラスベガス市場へ進出する日本企業のための統合型ソリューション。</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="py-16 lg:py-24 bg-gradient-to-b from-brand-sand to-white">
+        <div class="max-w-7xl mx-auto px-6">
+          <!-- 3 Pillars Summary -->
+          <div class="grid lg:grid-cols-3 gap-8">
+            <div class="p-8 rounded-2xl bg-gradient-to-b from-white to-emerald-50/30 border border-emerald-900/15 shadow-sm">
+              <span class="text-xs font-bold text-brand-green tracking-widest uppercase">PILLAR 01</span>
+              <h2 class="font-display text-2xl font-bold text-brand-forest mt-2">
+                <span class="lang-en">Marketing &amp; Consultation</span>
+                <span class="lang-jp hidden">マーケティング＆コンサルティング</span>
+              </h2>
+              <p class="mt-4 text-slate-600 text-sm leading-relaxed">
+                <span class="lang-en">We clear your path to the Las Vegas market with data-driven research, commercial site selection, targeted sales roadmaps, and cross-border partnership matchmaking.</span>
+                <span class="lang-jp hidden">データに基づく市場調査、商業物件の立地選定、ターゲット別販売戦略、および日米間のパートナーシップ構築により、ラスベガス市場への進出を強力に支援します。</span>
+              </p>
+              <ul class="mt-6 space-y-2.5 border-t border-emerald-900/10 pt-5 text-sm font-medium text-slate-700">
+                <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Market research and competitor analysis</span><span class="lang-jp hidden">市場調査および競合分析</span></li>
+                <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Marketing and sales strategy</span><span class="lang-jp hidden">マーケティング・販売戦略立案</span></li>
+                <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Partnership building</span><span class="lang-jp hidden">現地パートナーシップ構築</span></li>
+                <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Interpretation and translation</span><span class="lang-jp hidden">ビジネス通訳・翻訳サポート</span></li>
+              </ul>
+            </div>
+
+            <div class="p-8 rounded-2xl bg-gradient-to-b from-white to-emerald-50/30 border border-emerald-900/15 shadow-sm">
+              <span class="text-xs font-bold text-brand-green tracking-widest uppercase">PILLAR 02</span>
+              <h2 class="font-display text-2xl font-bold text-brand-forest mt-2">
+                <span class="lang-en">Physical Hub Operations</span>
+                <span class="lang-jp hidden">フィジカルハブ運営</span>
+              </h2>
+              <p class="mt-4 text-slate-600 text-sm leading-relaxed">
+                <span class="lang-en">We anchor our local presence with flagship venues such as the Bluebird Mahjong Studio in Las Vegas. By managing our own physical spaces, we deliver proven, real-world expertise in venue operations, community building, and local brand engagement.</span>
+                <span class="lang-jp hidden">ラスベガスの旗艦拠点「Bluebird Mahjong Studio」をはじめとするリアル空間の自社運営を通じ、店舗マネジメント、コミュニティ形成、現地ブランド体験の実証済みノウハウを提供します。</span>
+              </p>
+              <ul class="mt-6 space-y-2.5 border-t border-emerald-900/10 pt-5 text-sm font-medium text-slate-700">
+                <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Flagship venue: Bluebird Mahjong Studio</span><span class="lang-jp hidden">旗艦拠点：Bluebird Mahjong Studio</span></li>
+                <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">10 professional auto-tables &amp; streaming</span><span class="lang-jp hidden">プロ仕様の全自動卓10台＆ライブ配信設備</span></li>
+                <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Community building &amp; event operations</span><span class="lang-jp hidden">コミュニティ構築・大会イベント運営</span></li>
+                <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Cultural Programming / Onboarding &amp; Workshops</span><span class="lang-jp hidden">文化体験プログラム・法人向けワークショップ</span></li>
+              </ul>
+            </div>
+
+            <div class="p-8 rounded-2xl bg-gradient-to-b from-white to-emerald-50/30 border border-emerald-900/15 shadow-sm">
+              <span class="text-xs font-bold text-brand-green tracking-widest uppercase">PILLAR 03</span>
+              <h2 class="font-display text-2xl font-bold text-brand-forest mt-2">
+                <span class="lang-en">Content Creation</span>
+                <span class="lang-jp hidden">コンテンツ制作</span>
+              </h2>
+              <p class="mt-4 text-slate-600 text-sm leading-relaxed">
+                <span class="lang-en">We deliver full-spectrum creative services including website production, graphic &amp; brand design, commercial &amp; video production, and integrated social &amp; digital campaigns.</span>
+                <span class="lang-jp hidden">Webサイト制作、グラフィック・ブランドデザイン、コマーシャル映像制作、SNSデジタルキャンペーンまで、現地の心を掴むクリエイティブをワンストップで制作します。</span>
+              </p>
+              <ul class="mt-6 space-y-2.5 border-t border-emerald-900/10 pt-5 text-sm font-medium text-slate-700">
+                <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Website Production</span><span class="lang-jp hidden">Webサイト・LP制作</span></li>
+                <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Graphic &amp; Brand Design</span><span class="lang-jp hidden">グラフィック・ブランドデザイン</span></li>
+                <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Commercial &amp; Video Production</span><span class="lang-jp hidden">コマーシャル・プロモーション映像制作</span></li>
+                <li><span class="text-brand-green font-bold mr-1.5">✓</span><span class="lang-en">Social &amp; Digital Campaigns</span><span class="lang-jp hidden">SNS・デジタルキャンペーン運用</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Detailed Capabilities -->
+          <div class="mt-16 space-y-10">
+            <!-- Detail 1 -->
+            <div class="p-8 sm:p-10 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+              <h3 class="font-display text-2xl font-bold text-brand-forest border-b border-emerald-900/10 pb-4">
+                <span class="lang-en">01. Marketing &amp; Consultation — Detailed Capabilities</span>
+                <span class="lang-jp hidden">01. マーケティング＆コンサルティング — 詳細領域</span>
+              </h3>
+              <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+                <div class="p-5 rounded-xl bg-gradient-to-br from-brand-sand to-emerald-50/40 border border-emerald-900/10">
+                  <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Market Research &amp; Analysis</span><span class="lang-jp hidden">市場調査・競合分析</span></h4>
+                  <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">In-depth research to identify market needs, trends, and competitive landscapes in Las Vegas to craft winning strategies.</span><span class="lang-jp hidden">ラスベガス現地の消費者ニーズ、トレンド、競合環境を徹底的に調査・分析し、勝算の高い進出戦略を策定します。</span></p>
+                </div>
+                <div class="p-5 rounded-xl bg-gradient-to-br from-brand-sand to-emerald-50/40 border border-emerald-900/10">
+                  <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Marketing &amp; Sales Strategy</span><span class="lang-jp hidden">マーケティング・販売戦略</span></h4>
+                  <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Clear audience targeting and actionable strategies across advertising, promotions, social media, and event planning.</span><span class="lang-jp hidden">明確なターゲット設定に基づき、広告、プロモーション、SNS、販路開拓まで実行可能なアクションプランを構築します。</span></p>
+                </div>
+                <div class="p-5 rounded-xl bg-gradient-to-br from-brand-sand to-emerald-50/40 border border-emerald-900/10">
+                  <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Partnership Building</span><span class="lang-jp hidden">パートナーシップ構築</span></h4>
+                  <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Rigorous research and matchmaking of key business partners aligned with your company's strategic goals.</span><span class="lang-jp hidden">貴社の事業目標に合致する現地の有力企業、ディストリビューター、メディア等のリサーチとビジネスマッチングを行います。</span></p>
+                </div>
+                <div class="p-5 rounded-xl bg-gradient-to-br from-brand-sand to-emerald-50/40 border border-emerald-900/10">
+                  <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Interpretation &amp; Translation</span><span class="lang-jp hidden">通訳・翻訳サポート</span></h4>
+                  <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Seamless cross-cultural communication with professional interpretation and translation for all business needs.</span><span class="lang-jp hidden">商談、現地視察、契約交渉からプロモーション文面のローカライズまで、日英バイリンガルで円滑なコミュニケーションを支えます。</span></p>
+                </div>
               </div>
             </div>
-            <div class="lg:col-span-7 divide-y divide-emerald-800/70">
-              <div class="pb-4 flex items-start gap-4">
-                <span class="font-display font-bold text-emerald-400 text-sm mt-0.5">01</span>
-                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed">
-                  <span class="lang-en">Graduate of the Department of Management, Faculty of Economics, Gakushuin University</span>
-                  <span class="lang-jp hidden">学習院大学 経済学部 経営学科 卒業</span>
+
+            <!-- Detail 2 -->
+            <div class="p-8 sm:p-10 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+              <h3 class="font-display text-2xl font-bold text-brand-forest border-b border-emerald-900/10 pb-4">
+                <span class="lang-en">02. Physical Hub Operations — Infrastructure &amp; Programs</span>
+                <span class="lang-jp hidden">02. フィジカルハブ運営 — 拠点・インフラ詳細</span>
+              </h3>
+              <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+                <div class="p-5 rounded-xl bg-gradient-to-br from-brand-sand to-emerald-50/40 border border-emerald-900/10">
+                  <span class="inline-block text-[10px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded bg-gradient-to-r from-brand-forest to-brand-green text-white mb-2">FLAGSHIP VENUE</span>
+                  <h4 class="font-display font-bold text-brand-forest text-base">Bluebird Mahjong Studio</h4>
+                  <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Serves as our flagship Vegas venue designed for cultural engagement, corporate &amp; private group events, and community gatherings.</span><span class="lang-jp hidden">文化交流、法人・グループ向けイベント、コミュニティの集いの場として設計されたラスベガスの自社旗艦スタジオです。</span></p>
+                </div>
+                <div class="p-5 rounded-xl bg-gradient-to-br from-brand-sand to-emerald-50/40 border border-emerald-900/10">
+                  <span class="inline-block text-[10px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded bg-gradient-to-r from-brand-forest to-brand-green text-white mb-2">10 AUTO-TABLES</span>
+                  <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Tables &amp; Streaming</span><span class="lang-jp hidden">最新設備＆ライブ配信</span></h4>
+                  <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Equipped with 10 professional auto-tables, including 1 dedicated setup for high-definition match streaming.</span><span class="lang-jp hidden">日本製プロ仕様の全自動麻雀卓10台と、高画質ライブ配信専用の撮影・実況システムを完備しています。</span></p>
+                </div>
+                <div class="p-5 rounded-xl bg-gradient-to-br from-brand-sand to-emerald-50/40 border border-emerald-900/10">
+                  <span class="inline-block text-[10px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded bg-gradient-to-r from-brand-forest to-brand-green text-white mb-2">40+ PLAYER CAPACITY</span>
+                  <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Community &amp; Events</span><span class="lang-jp hidden">コミュニティ＆大会運営</span></h4>
+                  <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Proven track record hosting major tournaments like World Riichi League, regular leagues, and meetups.</span><span class="lang-jp hidden">40名以上を収容し、World Riichi League等の主要大会や定期リーグ戦、交流イベントを継続的に主催しています。</span></p>
+                </div>
+                <div class="p-5 rounded-xl bg-gradient-to-br from-brand-sand to-emerald-50/40 border border-emerald-900/10">
+                  <span class="inline-block text-[10px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded bg-gradient-to-r from-brand-forest to-brand-green text-white mb-2">GROUP &amp; CORPORATE</span>
+                  <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Curated Group Programs</span><span class="lang-jp hidden">体験プログラム・法人企画</span></h4>
+                  <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Tailored group sessions, introductory workshops, and team-building programs designed for diverse audiences and skill levels.</span><span class="lang-jp hidden">初心者向けワークショップから企業のチームビルディングまで、多様な層を取り込み顧客定着を生むプログラムを運営します。</span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detail 3 -->
+            <div class="p-8 sm:p-10 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+              <h3 class="font-display text-2xl font-bold text-brand-forest border-b border-emerald-900/10 pb-4">
+                <span class="lang-en">03. Content Creation — Creative Suite</span>
+                <span class="lang-jp hidden">03. コンテンツ制作 — 制作メニュー詳細</span>
+              </h3>
+              <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+                <div class="p-5 rounded-xl bg-gradient-to-br from-brand-sand to-emerald-50/40 border border-emerald-900/10">
+                  <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Website Production</span><span class="lang-jp hidden">Webサイト制作</span></h4>
+                  <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Custom website design, landing page creation, UI/UX optimization, and web content management.</span><span class="lang-jp hidden">米国市場に最適化されたコーポレートサイト、ランディングページの設計・開発、UI/UX改善および運用管理を行います。</span></p>
+                </div>
+                <div class="p-5 rounded-xl bg-gradient-to-br from-brand-sand to-emerald-50/40 border border-emerald-900/10">
+                  <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Branding &amp; Visuals</span><span class="lang-jp hidden">ブランディング＆デザイン</span></h4>
+                  <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Key visual design, marketing collateral, localized brand identity, and custom Japanese-styled typography.</span><span class="lang-jp hidden">キービジュアル、店頭ディスプレイ、販促ツールなど、日本の美意識を現地消費者に響く形へとローカライズします。</span></p>
+                </div>
+                <div class="p-5 rounded-xl bg-gradient-to-br from-brand-sand to-emerald-50/40 border border-emerald-900/10">
+                  <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Commercial &amp; Video</span><span class="lang-jp hidden">コマーシャル＆映像制作</span></h4>
+                  <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">High-quality promo videos, brand documentaries, event recap videos, and digital ad content creation.</span><span class="lang-jp hidden">高品質なプロモーション動画、ブランドドキュメンタリー、イベント記録映像、デジタル広告用クリエイティブを制作します。</span></p>
+                </div>
+                <div class="p-5 rounded-xl bg-gradient-to-br from-brand-sand to-emerald-50/40 border border-emerald-900/10">
+                  <h4 class="font-display font-bold text-brand-forest text-base"><span class="lang-en">Social &amp; Digital Campaigns</span><span class="lang-jp hidden">SNS・デジタルキャンペーン</span></h4>
+                  <p class="mt-2 text-slate-600 leading-relaxed"><span class="lang-en">Short-form vertical video (Reels), localized copy, community management, and campaign assets.</span><span class="lang-jp hidden">ショート縦型動画（Reels等）の企画撮影、現地向けコピーライティング、コミュニティ運営を通じて実店舗への送客を加速します。</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 text-center">
+            <a href="#work" onclick="navigateTo('work', event)" class="inline-block px-7 py-3.5 rounded-lg bg-gradient-to-r from-brand-forest to-brand-green hover:from-brand-green hover:to-brand-emerald text-white font-semibold text-sm transition shadow-md">
+              <span class="lang-en">See How We Apply These Pillars in Our Work →</span>
+              <span class="lang-jp hidden">これらの事業柱を活かした導入実績を見る →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 3: OUR WORK (OVERVIEW) ==================== -->
+    <div id="page-work" class="page-view hidden">
+      <section class="relative py-16 bg-gradient-to-br from-[#031A14] via-brand-forest to-[#0D4A3A] text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_top_right,_#10B981_0%,_transparent_60%)]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <p class="text-emerald-300 font-bold text-xs tracking-[0.2em] uppercase mb-2">PROVEN TRACK RECORD</p>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold">
+            <span class="lang-en">Our Work &amp; Case Studies</span>
+            <span class="lang-jp hidden">導入実績・ケーススタディ</span>
+          </h1>
+          <p class="mt-4 text-emerald-100/80 text-xs sm:text-sm">
+            <span class="lang-en">*Client names are listed by industry/overview for confidentiality reasons.</span>
+            <span class="lang-jp hidden">※守秘義務のため、クライアント名は業種・プロジェクト概要にて記載しております。</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="py-16 lg:py-24 bg-gradient-to-b from-brand-sand to-white">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Case 01 Card -->
+            <div class="p-8 rounded-2xl bg-gradient-to-b from-white to-emerald-50/30 border border-emerald-900/15 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold tracking-widest text-brand-green uppercase">CASE 01 | Marketing &amp; Consultation</div>
+                <h2 class="font-display text-2xl font-bold text-brand-forest mt-2">
+                  <span class="lang-en">Market Entry &amp; Expansion Consulting</span>
+                  <span class="lang-jp hidden">ラスベガス市場参入・事業拡大コンサルティング</span>
+                </h2>
+                <div class="mt-5 space-y-3 text-sm text-slate-600">
+                  <p><strong class="text-brand-forest">Key Focus:</strong> <span class="lang-en">Go-to-market strategy, local partnership building, and cross-cultural business support.</span><span class="lang-jp hidden">市場参入戦略（GTM）、現地パートナー提携、クロスカルチャー事業支援</span></p>
+                  <p><strong class="text-brand-forest">Scope:</strong> <span class="lang-en">Local market and competitor analysis, site selection consulting, sales strategy, and strategic partner matchmaking.</span><span class="lang-jp hidden">現地市場・競合分析、商業立地選定コンサルティング、販売戦略策定、パートナーマッチング</span></p>
+                  <p><strong class="text-brand-forest">Track Record:</strong> <span class="lang-en">Accelerated local customer acquisition and established a sustainable market foothold in Las Vegas.</span><span class="lang-jp hidden">現地顧客の獲得スピードを加速させ、ラスベガス市場における持続可能な事業基盤を確立。</span></p>
+                </div>
+              </div>
+              <a href="#case-01" onclick="navigateTo('case-01', event)" class="mt-8 block text-center py-3 px-4 rounded-lg bg-gradient-to-r from-brand-forest to-brand-green hover:from-brand-green hover:to-brand-emerald text-white font-semibold text-xs uppercase tracking-wider transition shadow-sm">
+                <span class="lang-en">View Case 01 Details →</span><span class="lang-jp hidden">CASE 01 の詳細ページへ →</span>
+              </a>
+            </div>
+
+            <!-- Case 02 Card -->
+            <div class="p-8 rounded-2xl bg-gradient-to-b from-white to-emerald-50/30 border border-emerald-900/15 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold tracking-widest text-brand-green uppercase">CASE 02 | Physical Hub Operations</div>
+                <h2 class="font-display text-2xl font-bold text-brand-forest mt-2">
+                  <span class="lang-en">Business Establishment &amp; Operations</span>
+                  <span class="lang-jp hidden">フラッグシップ拠点の立ち上げ・運営マネジメント</span>
+                </h2>
+                <div class="mt-5 space-y-3 text-sm text-slate-600">
+                  <p><strong class="text-brand-forest">Key Focus:</strong> <span class="lang-en">Full-scale venue management, active league/tournament operations, and local community building.</span><span class="lang-jp hidden">実店舗のフルスケール運営、定期リーグ・大会開催、ローカルコミュニティ構築</span></p>
+                  <p><strong class="text-brand-forest">Scope:</strong> <span class="lang-en">Studio buildout and branding, 10 professional auto-table &amp; streaming setup, daily operations, and structured player programming.</span><span class="lang-jp hidden">スタジオ設計・ブランディング、全自動卓10台＆配信設備の導入、日常運営、体験プログラム企画</span></p>
+                  <p><strong class="text-brand-forest">Track Record:</strong> <span class="lang-en">Established Las Vegas’s premier Riichi mahjong hub with a 40+ player capacity, hosting recurring competitive leagues, tournaments, and vibrant community gatherings.</span><span class="lang-jp hidden">40名以上収容のラスベガス最大級リーチ麻雀ハブを確立し、定期リーグ戦や国際大会を継続開催。</span></p>
+                </div>
+              </div>
+              <a href="#case-02" onclick="navigateTo('case-02', event)" class="mt-8 block text-center py-3 px-4 rounded-lg bg-gradient-to-r from-brand-forest to-brand-green hover:from-brand-green hover:to-brand-emerald text-white font-semibold text-xs uppercase tracking-wider transition shadow-sm">
+                <span class="lang-en">View Case 02 Details →</span><span class="lang-jp hidden">CASE 02 の詳細ページへ →</span>
+              </a>
+            </div>
+
+            <!-- Case 03 Card -->
+            <div class="p-8 rounded-2xl bg-gradient-to-b from-white to-emerald-50/30 border border-emerald-900/15 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold tracking-widest text-brand-green uppercase">CASE 03 | Content Creation</div>
+                <h2 class="font-display text-2xl font-bold text-brand-forest mt-2">
+                  <span class="lang-en">Brand Awareness &amp; Growth</span>
+                  <span class="lang-jp hidden">ブランド認知拡大・デジタルグロース支援</span>
+                </h2>
+                <div class="mt-5 space-y-3 text-sm text-slate-600">
+                  <p><strong class="text-brand-forest">Key Focus:</strong> <span class="lang-en">Visual storytelling, brand positioning &amp; targeted SNS marketing.</span><span class="lang-jp hidden">ビジュアルストーリーテリング、ブランドポジショニング、SNSマーケティング</span></p>
+                  <p><strong class="text-brand-forest">Scope:</strong> <span class="lang-en">Visual identity, localized brand positioning, and high-engagement social media campaigns.</span><span class="lang-jp hidden">ビジュアルアイデンティティ設計、現地向けブランド構築、高エンゲージメントSNSキャンペーン</span></p>
+                  <p><strong class="text-brand-forest">Track Record:</strong> <span class="lang-en">Expanded local brand awareness, boosted signature menu demand, and drove consistent online-to-offline foot traffic.</span><span class="lang-jp hidden">現地でのブランド認知度を飛躍的に高め、看板メニューの需要拡大とオンラインから実店舗への継続的な来店（O2O）を実現。</span></p>
+                </div>
+              </div>
+              <a href="#case-03" onclick="navigateTo('case-03', event)" class="mt-8 block text-center py-3 px-4 rounded-lg bg-gradient-to-r from-brand-forest to-brand-green hover:from-brand-green hover:to-brand-emerald text-white font-semibold text-xs uppercase tracking-wider transition shadow-sm">
+                <span class="lang-en">View Case 03 Details →</span><span class="lang-jp hidden">CASE 03 の詳細ページへ →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 3-1: CASE 01 DETAIL ==================== -->
+    <div id="page-case-01" class="page-view hidden">
+      <section class="relative py-14 bg-gradient-to-br from-[#031A14] via-brand-forest to-[#0D4A3A] text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_top_right,_#10B981_0%,_transparent_60%)]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <a href="#work" onclick="navigateTo('work', event)" class="inline-flex items-center text-xs font-bold tracking-wider text-emerald-300 hover:text-white uppercase mb-4">
+            ← <span class="lang-en ml-1">Back to Our Work</span><span class="lang-jp hidden ml-1">導入実績一覧へ戻る</span>
+          </a>
+          <div class="text-xs font-bold tracking-widest text-emerald-300 uppercase">CASE 01 | MARKETING &amp; CONSULTATION</div>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold mt-2">
+            <span class="lang-en">Market Entry &amp; Expansion Consulting</span>
+            <span class="lang-jp hidden">ラスベガス市場参入・事業拡大コンサルティング</span>
+          </h1>
+        </div>
+      </section>
+
+      <section class="py-16 lg:py-24 bg-gradient-to-b from-brand-sand to-white">
+        <div class="max-w-5xl mx-auto px-6 space-y-8">
+          <div class="p-8 sm:p-10 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+            <h2 class="font-display text-xl font-bold text-brand-forest mb-3">Overview</h2>
+            <p class="text-slate-600 text-base leading-relaxed">
+              <span class="lang-en">Our Marketing &amp; Consultation pillar empowers Japanese enterprises and hospitality brands to establish a sustainable foothold in Las Vegas. From granular market research and commercial site selection to structured multi-phase marketing roadmaps and local partnership matchmaking, we bridge cultural and operational gaps to turn market entry into measurable business growth.</span>
+              <span class="lang-jp hidden">日系企業やホスピタリティブランドがラスベガスで確かな足場を築くため、精緻な市場調査や商業物件の立地選定から、段階的なマーケティング実行計画（WBS）の策定、現地パートナーとの提携まで一気通貫で支援しました。</span>
+            </p>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+            <h3 class="font-display font-bold text-brand-green uppercase text-xs tracking-widest mb-4">01. DATA-DRIVEN MARKET ENTRY &amp; SITE SELECTION</h3>
+            <ul class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <li>• <strong>Strategic Site &amp; Trade Area Analysis:</strong> Evaluated high-traffic Las Vegas retail corridors, foot traffic dynamics, and competitive landscapes to identify optimal brick-and-mortar locations aligned with client demographics.</li>
+              <li>• <strong>Structured Multi-Phase Execution Roadmap:</strong> Built comprehensive Work Breakdown Structure (WBS) schedules integrating social media rollouts, local reputation management, delivery campaigns, and in-store promotional calendars.</li>
+            </ul>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+            <h3 class="font-display font-bold text-brand-green uppercase text-xs tracking-widest mb-4">02. TARGETED SALES STRATEGY &amp; CHANNEL ACTIVATION</h3>
+            <ul class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <li>• <strong>Multi-Segment Audience Targeting:</strong> Segmented the Las Vegas consumer market into high-potential buyer personas.</li>
+              <li>• <strong>Omnichannel Retail &amp; Partner Distribution:</strong> Mapped and executed targeted sales channels across Chinatown specialty storefronts, Japanese supermarkets, and local retail/entertainment venues—leveraging localized influencer buzz and digital campaigns to convert brand awareness directly into point-of-sale revenue.</li>
+            </ul>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+            <h3 class="font-display font-bold text-brand-green uppercase text-xs tracking-widest mb-4">03. STRATEGIC PARTNERSHIPS &amp; LOCAL ECOSYSTEM INTEGRATION</h3>
+            <ul class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <li>• <strong>Cross-Border &amp; Local Matchmaking:</strong> Connected Japanese brands with key Las Vegas industry partners, major event platforms, and local media networks to accelerate brand credibility and customer acquisition.</li>
+              <li>• <strong>Bilingual Business &amp; Community Advocacy:</strong> Facilitated seamless cross-cultural negotiations, regulatory coordination, and official recognition within Las Vegas’s business and civic community.</li>
+            </ul>
+          </div>
+
+          <div class="flex justify-between pt-4">
+            <a href="#work" onclick="navigateTo('work', event)" class="px-5 py-2.5 rounded-lg border border-brand-forest text-brand-forest font-semibold text-sm hover:bg-brand-forest hover:text-white transition">← Back to Our Work</a>
+            <a href="#case-02" onclick="navigateTo('case-02', event)" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-brand-forest to-brand-green text-white font-semibold text-sm hover:from-brand-green hover:to-brand-emerald transition">Next: Case 02 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 3-2: CASE 02 DETAIL ==================== -->
+    <div id="page-case-02" class="page-view hidden">
+      <section class="relative py-14 bg-gradient-to-br from-[#031A14] via-brand-forest to-[#0D4A3A] text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_top_right,_#10B981_0%,_transparent_60%)]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <a href="#work" onclick="navigateTo('work', event)" class="inline-flex items-center text-xs font-bold tracking-wider text-emerald-300 hover:text-white uppercase mb-4">
+            ← <span class="lang-en ml-1">Back to Our Work</span><span class="lang-jp hidden ml-1">導入実績一覧へ戻る</span>
+          </a>
+          <div class="text-xs font-bold tracking-widest text-emerald-300 uppercase">CASE 02 | PHYSICAL HUB OPERATIONS</div>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold mt-2">
+            <span class="lang-en">Bluebird Mahjong Studio — Business Establishment &amp; Operations</span>
+            <span class="lang-jp hidden">Bluebird Mahjong Studio — 拠点立ち上げ・運営マネジメント</span>
+          </h1>
+        </div>
+      </section>
+
+      <section class="py-16 lg:py-24 bg-gradient-to-b from-brand-sand to-white">
+        <div class="max-w-5xl mx-auto px-6 space-y-8">
+          <div class="p-8 sm:p-10 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+            <h2 class="font-display text-xl font-bold text-brand-forest mb-3">Overview</h2>
+            <p class="text-slate-600 text-base leading-relaxed">
+              <span class="lang-en">One of our core pillars is anchoring local cultural and business presence through hands-on physical hub operations—spanning venue buildout, equipment sourcing, daily management, community building, and live broadcast production. We are proud to showcase our flagship Las Vegas venue, Bluebird Mahjong Studio, which serves as the premier hub for Japanese Riichi mahjong and local cultural connection.</span>
+              <span class="lang-jp hidden">自社旗艦拠点「Bluebird Mahjong Studio」の立ち上げから日常運営までを手掛け、内装設計、機材調達、スタッフ管理、リーグ運営、ライブ配信を通じて、ラスベガスにおける日本文化とコミュニティの確固たる拠点を構築しました。</span>
+            </p>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+            <h3 class="font-display font-bold text-brand-green uppercase text-xs tracking-widest mb-4">01. STATE-OF-THE-ART VENUE &amp; EQUIPMENT SETUP</h3>
+            <ul class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <li>• <strong>Flagship Studio Buildout:</strong> Designed and outfitted a dedicated 40+ player capacity venue in Las Vegas, complete with custom studio branding, ergonomic tournament seating, and 10 professional Japanese automatic mahjong tables.</li>
+              <li>• <strong>Live Broadcast &amp; Streaming Infrastructure:</strong> Integrated a dedicated high-definition streaming table setup to capture live matches and commentary, connecting our local Las Vegas community with global Riichi mahjong audiences.</li>
+            </ul>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+            <h3 class="font-display font-bold text-brand-green uppercase text-xs tracking-widest mb-4">02. LEAGUE &amp; TOURNAMENT OPERATIONS</h3>
+            <ul class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <li>• <strong>Structured Competitive Play:</strong> Managing end-to-end operations for recurring weekly leagues and major tournaments—including synchronized digital match timers, live scoring systems, and regulated floor management.</li>
+              <li>• <strong>Proven Event Execution:</strong> Successfully hosting large-scale competitive gatherings and official league events that maintain high standards of fairness, hospitality, and operational reliability.</li>
+            </ul>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+            <h3 class="font-display font-bold text-brand-green uppercase text-xs tracking-widest mb-4">03. COMMUNITY &amp; ONBOARDING PROGRAMS</h3>
+            <ul class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <li>• <strong>Structured Onboarding &amp; Engagement:</strong> Designing accessible introductory workshops and structured group programs that lower entry barriers for newcomers and drive long-term audience retention.</li>
+              <li>• <strong>Thriving Local Ecosystem:</strong> Cultivating a welcoming, high-retention community hub that brings together local residents, visiting players, and cultural enthusiasts—turning a physical venue into a vibrant gathering space.</li>
+            </ul>
+          </div>
+
+          <div class="flex justify-between pt-4">
+            <a href="#case-01" onclick="navigateTo('case-01', event)" class="px-5 py-2.5 rounded-lg border border-brand-forest text-brand-forest font-semibold text-sm hover:bg-brand-forest hover:text-white transition">← Previous: Case 01</a>
+            <a href="#case-03" onclick="navigateTo('case-03', event)" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-brand-forest to-brand-green text-white font-semibold text-sm hover:from-brand-green hover:to-brand-emerald transition">Next: Case 03 →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 3-3: CASE 03 DETAIL ==================== -->
+    <div id="page-case-03" class="page-view hidden">
+      <section class="relative py-14 bg-gradient-to-br from-[#031A14] via-brand-forest to-[#0D4A3A] text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_top_right,_#10B981_0%,_transparent_60%)]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <a href="#work" onclick="navigateTo('work', event)" class="inline-flex items-center text-xs font-bold tracking-wider text-emerald-300 hover:text-white uppercase mb-4">
+            ← <span class="lang-en ml-1">Back to Our Work</span><span class="lang-jp hidden ml-1">導入実績一覧へ戻る</span>
+          </a>
+          <div class="text-xs font-bold tracking-widest text-emerald-300 uppercase">CASE 03 | CONTENT CREATION</div>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold mt-2">
+            <span class="lang-en">Brand Awareness &amp; Growth — Digital Storytelling</span>
+            <span class="lang-jp hidden">ブランド認知拡大・デジタルグロース支援</span>
+          </h1>
+        </div>
+      </section>
+
+      <section class="py-16 lg:py-24 bg-gradient-to-b from-brand-sand to-white">
+        <div class="max-w-5xl mx-auto px-6 space-y-8">
+          <div class="p-8 sm:p-10 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+            <h2 class="font-display text-xl font-bold text-brand-forest mb-3">Overview</h2>
+            <p class="text-slate-600 text-base leading-relaxed">
+              <span class="lang-en">Our Content Creation pillar transforms authentic Japanese hospitality and cultural experiences into compelling digital stories that resonate with local and global audiences. From localized brand identity and promotional graphics to short-form video production and data-driven social campaigns, we help businesses build recognizable brands and convert online engagement into measurable foot traffic.</span>
+              <span class="lang-jp hidden">日本の本格的なホスピタリティや文化体験を、現地および世界中の消費者に響くデジタルストーリーへと昇華。店頭ビジュアルからショート動画制作、データ駆動型のSNS運用まで手掛け、オンラインの反響を実際の来店数へと転換しました。</span>
+            </p>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+            <h3 class="font-display font-bold text-brand-green uppercase text-xs tracking-widest mb-4">01. LOCALIZED BRAND IDENTITY &amp; VISUAL STORYTELLING</h3>
+            <ul class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <li>• <strong>Storefront &amp; In-Venue Branding:</strong> Designed cohesive visual identities, welcoming storefront displays, and custom promotional graphics—tailoring Japanese aesthetic sensibilities to appeal directly to Las Vegas consumers.</li>
+              <li>• <strong>Signature Product &amp; Event Visuals:</strong> Produced high-impact food photography and custom promotional key visuals for tournaments and specialty offerings, elevating brand positioning and driving consumer curiosity.</li>
+            </ul>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-white border border-emerald-900/10 shadow-sm">
+            <h3 class="font-display font-bold text-brand-green uppercase text-xs tracking-widest mb-4">02. HIGH-ENGAGEMENT SOCIAL MEDIA &amp; VIDEO CAMPAIGNS</h3>
+            <ul class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <li>• <strong>Viral Short-Form Video Production:</strong> Conceptualized, filmed, and edited localized vertical videos (Reels) and digital campaign assets—achieving breakout organic reach with individual videos generating up to <strong>2.6M views</strong> alongside consistent five-figure engagement.</li>
+              <li>• <strong>Online-to-Offline Growth Conversion:</strong> Paired targeted social media storytelling with localized copy and community management to boost signature menu demand and drive steady in-store customer visits.</li>
+            </ul>
+          </div>
+
+          <div class="flex justify-between pt-4">
+            <a href="#case-02" onclick="navigateTo('case-02', event)" class="px-5 py-2.5 rounded-lg border border-brand-forest text-brand-forest font-semibold text-sm hover:bg-brand-forest hover:text-white transition">← Previous: Case 02</a>
+            <a href="#contact" onclick="navigateTo('contact', event)" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-brand-forest to-brand-green text-white font-semibold text-sm hover:from-brand-green hover:to-brand-emerald transition">Discuss Your Project →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 4: COMPANY ==================== -->
+    <div id="page-company" class="page-view hidden">
+      <section class="relative py-16 bg-gradient-to-br from-[#031A14] via-brand-forest to-[#0D4A3A] text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_top_right,_#10B981_0%,_transparent_60%)]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <p class="text-emerald-300 font-bold text-xs tracking-[0.2em] uppercase mb-2">ABOUT US</p>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold">
+            <span class="lang-en">How it began &amp; Leadership</span>
+            <span class="lang-jp hidden">私たちの歩み・経営陣</span>
+          </h1>
+        </div>
+      </section>
+
+      <section class="py-16 lg:py-24 bg-gradient-to-b from-brand-sand to-white">
+        <div class="max-w-7xl mx-auto px-6">
+          <!-- How it began Card -->
+          <div class="bg-white rounded-2xl p-8 sm:p-12 border border-emerald-900/15 shadow-sm">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+              <div class="lg:col-span-5 bg-gradient-to-br from-brand-sand via-white to-emerald-50/70 rounded-xl p-8 border border-emerald-900/15 flex flex-col items-center justify-center text-center shadow-inner">
+                <svg class="w-64 h-28" viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="jpnWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#052920"/>
+                      <stop offset="50%" stop-color="#047857"/>
+                      <stop offset="100%" stop-color="#10B981"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M10 42 H105 L95 54 H25 Z" fill="url(#jpnWingGrad)"/>
+                  <path d="M35 60 H95 L90 70 H45 Z" fill="url(#jpnWingGrad)"/>
+                  <path d="M55 76 H95 L92 85 H65 Z" fill="url(#jpnWingGrad)"/>
+                  <path d="M310 42 H215 L225 54 H295 Z" fill="url(#jpnWingGrad)"/>
+                  <path d="M285 60 H225 L230 70 H275 Z" fill="url(#jpnWingGrad)"/>
+                  <path d="M265 76 H225 L228 85 H255 Z" fill="url(#jpnWingGrad)"/>
+                  <circle cx="160" cy="64" r="52" stroke="url(#jpnWingGrad)" stroke-width="11" fill="white"/>
+                  <text x="160" y="81" text-anchor="middle" fill="#052920" font-family="Georgia, serif" font-size="52" font-weight="bold">J</text>
+                </svg>
+                <div class="mt-3 font-display font-bold text-xl sm:text-2xl text-brand-forest tracking-tight">JPN-Entertainment-LLC</div>
+                <div class="mt-1 font-medium text-xs sm:text-sm text-brand-green tracking-wide">Bridging Japan and Las Vegas</div>
+              </div>
+
+              <div class="lg:col-span-7">
+                <p class="text-brand-green font-bold text-xs tracking-[0.2em] uppercase">OUR STORY</p>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-brand-forest mt-1">
+                  <span class="lang-en">How it began.</span>
+                  <span class="lang-jp hidden">設立の背景</span>
+                </h2>
+                <p class="mt-4 text-slate-700 text-base sm:text-lg leading-relaxed">
+                  <span class="lang-en">JPN Entertainment LLC was founded in 2023 by Art Hirano. With a background spanning both the United States and Japan, Art developed a deep understanding of both cultures. During visits to Las Vegas beginning in 2018, he was captivated by the city's vibrant energy and saw an opportunity to introduce authentic Japanese experiences. That vision became JPN Entertainment LLC.</span>
+                  <span class="lang-jp hidden">JPN Entertainment LLCは2023年、平野アート（Art Hirano）によって設立されました。日米双方でのバックグラウンドを持つ平野は、両国の文化に対する深い理解を培い、2018年よりラスベガスを訪れる中でこの街の圧倒的なエネルギーと可能性に魅了されました。「本物の日本体験とビジネスをラスベガスへ届けたい」というそのビジョンから、JPN Entertainment LLCが誕生しました。</span>
                 </p>
               </div>
-              <div class="py-4 flex items-start gap-4">
-                <span class="font-display font-bold text-emerald-400 text-sm mt-0.5">02</span>
-                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed">
-                  <span class="lang-en">Seasoned business leader with 15+ years of experience</span>
-                  <span class="lang-jp hidden">15年以上の豊富なビジネス・マネジメント経験</span>
+            </div>
+
+            <!-- 3-Column Timeline: 2018 / 2023 / 2026 -->
+            <div class="mt-12 pt-8 border-t border-emerald-900/10 grid md:grid-cols-3 gap-8">
+              <div class="p-6 rounded-xl bg-gradient-to-br from-brand-sand to-white border border-emerald-900/10">
+                <div class="font-display font-extrabold text-3xl text-brand-green">2018</div>
+                <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                  <span class="lang-en">Art Hirano begins visiting Las Vegas and is captivated by the city's energy.</span>
+                  <span class="lang-jp hidden">平野アートがラスベガスへの渡航を開始し、都市の持つ活気とビジネスチャンスに魅了される。</span>
                 </p>
               </div>
-              <div class="py-4 flex items-start gap-4">
-                <span class="font-display font-bold text-emerald-400 text-sm mt-0.5">03</span>
-                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed">
-                  <span class="lang-en">Proven track record of driving growth at multiple companies within leading Tokyo Stock Exchange-listed service industry groups</span>
-                  <span class="lang-jp hidden">東証プライム上場サービス企業グループ内の複数社にて事業成長を牽引した実績</span>
+
+              <div class="p-6 rounded-xl bg-gradient-to-br from-brand-sand to-white border border-emerald-900/10">
+                <div class="font-display font-extrabold text-3xl text-brand-green">2023</div>
+                <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                  <span class="lang-en">JPN Entertainment LLC is founded to introduce authentic Japanese experiences.</span>
+                  <span class="lang-jp hidden">本格的な日本体験と日米ビジネスの架け橋となるべく、JPN Entertainment LLCを設立。</span>
                 </p>
               </div>
-              <div class="pt-4 flex items-start gap-4">
-                <span class="font-display font-bold text-emerald-400 text-sm mt-0.5">04</span>
-                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed">
-                  <span class="lang-en">Fluent in English and Japanese with strong writing abilities</span>
-                  <span class="lang-jp hidden">日英バイリンガル（高い文章力・交渉力を保有）</span>
+
+              <div class="p-6 rounded-xl bg-gradient-to-br from-emerald-50 via-teal-50/70 to-white border border-brand-green/35 shadow-sm">
+                <div class="font-display font-extrabold text-3xl bg-gradient-to-r from-brand-forest to-brand-emerald bg-clip-text text-transparent">2026</div>
+                <p class="mt-3 text-slate-700 text-sm leading-relaxed">
+                  <span class="lang-en">Launched Bluebird Mahjong Studio, establishing Las Vegas's premier Japanese Riichi mahjong hub. Operating an integrated growth platform bridging Japanese enterprises and Las Vegas through strategy, flagship venues, and digital storytelling.</span>
+                  <span class="lang-jp hidden">ラスベガス最大級の日本式リーチ麻雀拠点「Bluebird Mahjong Studio」を開設。戦略・リアル拠点・デジタル発信を統合したグロース・プラットフォームを展開。</span>
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Kurtiz Le -->
-          <div class="rounded-2xl bg-gradient-to-br from-brand-forest to-brand-deep text-white p-8 sm:p-10 shadow-lg border border-emerald-800/40 grid lg:grid-cols-12 gap-8 items-start">
-            <div class="lg:col-span-5">
-              <div class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-brand-emerald text-white font-display font-bold text-lg">KL</div>
-              <h4 class="font-display text-3xl font-bold text-white mt-4">Kurtiz Le</h4>
-              <p class="text-xs font-bold tracking-wider text-emerald-300 uppercase mt-2">
-                <span class="lang-en">CO-FOUNDER &amp; CEO</span>
-                <span class="lang-jp hidden">共同創業者 兼 CEO（CO-FOUNDER &amp; CEO）</span>
-              </p>
-              <div class="mt-2 space-y-0.5 text-xs font-medium text-emerald-100/80">
-                <p>Bluebird Mahjong Studio</p>
-                <p>JPN Entertainment LLC - Series A</p>
+          <!-- Leadership Profiles -->
+          <div class="mt-20">
+            <p class="text-brand-green font-bold text-xs tracking-[0.2em] uppercase">LEADERSHIP</p>
+            <h2 class="font-display text-3xl font-bold text-brand-forest mt-1">
+              <span class="lang-en">Executive Team</span>
+              <span class="lang-jp hidden">経営陣プロフィール</span>
+            </h2>
+
+            <div class="mt-8 space-y-8">
+              <!-- Art Hirano -->
+              <div class="relative rounded-2xl bg-gradient-to-br from-[#031A14] via-brand-forest to-[#0E4D3C] text-white p-8 sm:p-10 shadow-xl border border-emerald-500/25 overflow-hidden grid lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5">
+                  <div class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-brand-green to-brand-mint text-white font-display font-bold text-lg shadow-md">AH</div>
+                  <h3 class="font-display text-3xl font-bold text-white mt-4">Art Hirano</h3>
+                  <p class="text-xs font-bold tracking-wider text-emerald-300 uppercase mt-2">
+                    <span class="lang-en">FOUNDER &amp; MANAGING MEMBER</span>
+                    <span class="lang-jp hidden">代表取締役（FOUNDER &amp; MANAGING MEMBER）</span>
+                  </p>
+                  <div class="mt-2 space-y-0.5 text-xs font-medium text-emerald-100/80">
+                    <p>JPN Entertainment LLC</p>
+                    <p>JPN Entertainment LLC - Series A</p>
+                  </div>
+                </div>
+                <div class="lg:col-span-7 divide-y divide-emerald-700/60">
+                  <div class="pb-4 flex items-start gap-4">
+                    <span class="font-display font-bold text-emerald-300 text-sm mt-0.5">01</span>
+                    <p class="text-emerald-50/95 text-sm sm:text-base leading-relaxed">
+                      <span class="lang-en">Graduate of the Department of Management, Faculty of Economics, Gakushuin University</span>
+                      <span class="lang-jp hidden">学習院大学 経済学部 経営学科 卒業</span>
+                    </p>
+                  </div>
+                  <div class="py-4 flex items-start gap-4">
+                    <span class="font-display font-bold text-emerald-300 text-sm mt-0.5">02</span>
+                    <p class="text-emerald-50/95 text-sm sm:text-base leading-relaxed">
+                      <span class="lang-en">Seasoned business leader with 15+ years of experience</span>
+                      <span class="lang-jp hidden">15年以上の豊富なビジネス・マネジメント経験</span>
+                    </p>
+                  </div>
+                  <div class="py-4 flex items-start gap-4">
+                    <span class="font-display font-bold text-emerald-300 text-sm mt-0.5">03</span>
+                    <p class="text-emerald-50/95 text-sm sm:text-base leading-relaxed">
+                      <span class="lang-en">Proven track record of driving growth at multiple companies within leading Tokyo Stock Exchange-listed service industry groups</span>
+                      <span class="lang-jp hidden">東証プライム上場サービス企業グループ内の複数社にて事業成長を牽引した実績</span>
+                    </p>
+                  </div>
+                  <div class="pt-4 flex items-start gap-4">
+                    <span class="font-display font-bold text-emerald-300 text-sm mt-0.5">04</span>
+                    <p class="text-emerald-50/95 text-sm sm:text-base leading-relaxed">
+                      <span class="lang-en">Fluent in English and Japanese with strong writing abilities</span>
+                      <span class="lang-jp hidden">日英バイリンガル（高い文章力・交渉力を保有）</span>
+                    </p>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="lg:col-span-7 divide-y divide-emerald-800/70">
-              <div class="pb-4 flex items-start gap-4">
-                <span class="font-display font-bold text-emerald-400 text-sm mt-0.5">01</span>
-                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed">
-                  <span class="lang-en">Graduate of the University of Nevada, Las Vegas (UNLV)</span>
-                  <span class="lang-jp hidden">ネバダ大学ラスベガス校（UNLV）卒業</span>
-                </p>
-              </div>
-              <div class="py-4 flex items-start gap-4">
-                <span class="font-display font-bold text-emerald-400 text-sm mt-0.5">02</span>
-                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed">
-                  <span class="lang-en">Extensive experience in systems engineering and government projects</span>
-                  <span class="lang-jp hidden">システムエンジニアリングおよび政府関連プロジェクトにおける豊富な経験</span>
-                </p>
-              </div>
-              <div class="pt-4 flex items-start gap-4">
-                <span class="font-display font-bold text-emerald-400 text-sm mt-0.5">03</span>
-                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed">
-                  <span class="lang-en">Proven track record in community building and operational management of the first mahjong studio in Vegas</span>
-                  <span class="lang-jp hidden">ラスベガス初の本格麻雀スタジオのコミュニティ構築・運営マネジメントを牽引</span>
-                </p>
+
+              <!-- Kurtiz Le -->
+              <div class="relative rounded-2xl bg-gradient-to-br from-[#031A14] via-brand-forest to-[#0E4D3C] text-white p-8 sm:p-10 shadow-xl border border-emerald-500/25 overflow-hidden grid lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5">
+                  <div class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-to-br from-brand-green to-brand-mint text-white font-display font-bold text-lg shadow-md">KL</div>
+                  <h3 class="font-display text-3xl font-bold text-white mt-4">Kurtiz Le</h3>
+                  <p class="text-xs font-bold tracking-wider text-emerald-300 uppercase mt-2">
+                    <span class="lang-en">CO-FOUNDER &amp; CEO</span>
+                    <span class="lang-jp hidden">共同創業者 兼 CEO（CO-FOUNDER &amp; CEO）</span>
+                  </p>
+                  <div class="mt-2 space-y-0.5 text-xs font-medium text-emerald-100/80">
+                    <p>Bluebird Mahjong Studio</p>
+                    <p>JPN Entertainment LLC - Series A</p>
+                  </div>
+                </div>
+                <div class="lg:col-span-7 divide-y divide-emerald-700/60">
+                  <div class="pb-4 flex items-start gap-4">
+                    <span class="font-display font-bold text-emerald-300 text-sm mt-0.5">01</span>
+                    <p class="text-emerald-50/95 text-sm sm:text-base leading-relaxed">
+                      <span class="lang-en">Graduate of the University of Nevada, Las Vegas (UNLV)</span>
+                      <span class="lang-jp hidden">ネバダ大学ラスベガス校（UNLV）卒業</span>
+                    </p>
+                  </div>
+                  <div class="py-4 flex items-start gap-4">
+                    <span class="font-display font-bold text-emerald-300 text-sm mt-0.5">02</span>
+                    <p class="text-emerald-50/95 text-sm sm:text-base leading-relaxed">
+                      <span class="lang-en">Extensive experience in systems engineering and government projects</span>
+                      <span class="lang-jp hidden">システムエンジニアリングおよび政府関連プロジェクトにおける豊富な経験</span>
+                    </p>
+                  </div>
+                  <div class="pt-4 flex items-start gap-4">
+                    <span class="font-display font-bold text-emerald-300 text-sm mt-0.5">03</span>
+                    <p class="text-emerald-50/95 text-sm sm:text-base leading-relaxed">
+                      <span class="lang-en">Proven track record in community building and operational management of the first mahjong studio in Vegas</span>
+                      <span class="lang-jp hidden">ラスベガス初の本格麻雀スタジオのコミュニティ構築・運営マネジメントを牽引</span>
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
-  </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="py-20 lg:py-28 bg-white border-t border-emerald-900/10">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid lg:grid-cols-12 gap-12">
-        <div class="lg:col-span-5">
-          <p class="text-brand-green font-bold text-xs tracking-[0.2em] uppercase mb-3">GET IN TOUCH</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-forest">
+    <!-- ==================== PAGE 5: CONTACT ==================== -->
+    <div id="page-contact" class="page-view hidden">
+      <section class="relative py-16 bg-gradient-to-br from-[#031A14] via-brand-forest to-[#0D4A3A] text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_top_right,_#10B981_0%,_transparent_60%)]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <p class="text-emerald-300 font-bold text-xs tracking-[0.2em] uppercase mb-2">GET IN TOUCH</p>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold">
             <span class="lang-en">Start Your Las Vegas Expansion</span>
             <span class="lang-jp hidden">ラスベガス進出・事業展開のご相談</span>
-          </h2>
-          <p class="mt-4 text-slate-600 text-base leading-relaxed">
-            <span class="lang-en">Connect with our team to discuss market entry strategy, local partnerships, or brand activation in Las Vegas.</span>
-            <span class="lang-jp hidden">市場参入戦略、現地パートナーシップ、プロモーション施策など、お気軽に弊社チームまでお問い合わせください。</span>
-          </p>
-          <div class="mt-8 space-y-5 text-sm sm:text-base">
-            <div>
-              <div class="text-xs font-bold tracking-widest text-brand-green uppercase">PHONE 電話</div>
-              <div class="text-slate-800 font-medium mt-1">725-724-9681</div>
+          </h1>
+        </div>
+      </section>
+
+      <section class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-5">
+              <p class="text-slate-600 text-base leading-relaxed">
+                <span class="lang-en">Connect with our team to discuss market entry strategy, local partnerships, or brand activation in Las Vegas.</span>
+                <span class="lang-jp hidden">市場参入戦略、現地パートナーシップ、プロモーション施策など、お気軽に弊社チームまでお問い合わせください。</span>
+              </p>
+              <div class="mt-8 space-y-5 text-sm sm:text-base">
+                <div>
+                  <div class="text-xs font-bold tracking-widest text-brand-green uppercase">PHONE 電話</div>
+                  <div class="text-slate-800 font-medium mt-1">725-724-9681</div>
+                </div>
+                <div>
+                  <div class="text-xs font-bold tracking-widest text-brand-green uppercase">EMAIL メール</div>
+                  <div class="text-slate-800 font-medium mt-1"><a href="mailto:art.h@jpn-ent.net" class="hover:text-brand-green">art.h@jpn-ent.net</a></div>
+                </div>
+                <div>
+                  <div class="text-xs font-bold tracking-widest text-brand-green uppercase">HEADQUARTERS 本社所在地</div>
+                  <div class="text-slate-800 font-medium mt-1">2117 Lookout Point Circle, Las Vegas, NV 89117, USA</div>
+                </div>
+                <div>
+                  <div class="text-xs font-bold tracking-widest text-brand-green uppercase">BLUEBIRD MAHJONG STUDIO スタジオ</div>
+                  <div class="text-slate-800 font-medium mt-1">4525 W Reno Ave Ste A2, Las Vegas, NV 89118, USA</div>
+                </div>
+              </div>
             </div>
-            <div>
-              <div class="text-xs font-bold tracking-widest text-brand-green uppercase">EMAIL メール</div>
-              <div class="text-slate-800 font-medium mt-1"><a href="mailto:art.h@jpn-ent.net" class="hover:text-brand-green">art.h@jpn-ent.net</a></div>
-            </div>
-            <div>
-              <div class="text-xs font-bold tracking-widest text-brand-green uppercase">HEADQUARTERS 本社所在地</div>
-              <div class="text-slate-800 font-medium mt-1">2117 Lookout Point Circle, Las Vegas, NV 89117, USA</div>
-            </div>
-            <div>
-              <div class="text-xs font-bold tracking-widest text-brand-green uppercase">BLUEBIRD MAHJONG STUDIO スタジオ</div>
-              <div class="text-slate-800 font-medium mt-1">4525 W Reno Ave Ste A2, Las Vegas, NV 89118, USA</div>
+
+            <div class="lg:col-span-7">
+              <form onsubmit="sendMail(event)" class="bg-gradient-to-br from-brand-sand via-white to-emerald-50/40 p-8 sm:p-10 rounded-2xl border border-emerald-900/15 shadow-sm space-y-5">
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brand-forest mb-2"><span class="lang-en">Full Name</span><span class="lang-jp hidden">お名前</span></label>
+                    <input type="text" id="form-name" required class="w-full px-4 py-3 rounded-lg border border-emerald-900/20 bg-white focus:border-brand-green outline-none text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brand-forest mb-2"><span class="lang-en">Company / Organization</span><span class="lang-jp hidden">貴社名・団体名</span></label>
+                    <input type="text" id="form-company" class="w-full px-4 py-3 rounded-lg border border-emerald-900/20 bg-white focus:border-brand-green outline-none text-sm" />
+                  </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brand-forest mb-2"><span class="lang-en">Email Address</span><span class="lang-jp hidden">メールアドレス</span></label>
+                    <input type="email" id="form-email" required class="w-full px-4 py-3 rounded-lg border border-emerald-900/20 bg-white focus:border-brand-green outline-none text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brand-forest mb-2"><span class="lang-en">Area of Interest</span><span class="lang-jp hidden">ご相談内容</span></label>
+                    <select id="form-service" class="w-full px-4 py-3 rounded-lg border border-emerald-900/20 bg-white focus:border-brand-green outline-none text-sm">
+                      <option value="Marketing & Consultation">Marketing &amp; Consultation</option>
+                      <option value="Physical Hub Operations">Physical Hub Operations</option>
+                      <option value="Content Creation">Content Creation</option>
+                      <option value="Integrated Growth Ecosystem">Integrated Growth Ecosystem</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-brand-forest mb-2"><span class="lang-en">Message</span><span class="lang-jp hidden">お問い合わせ詳細</span></label>
+                  <textarea id="form-message" rows="4" required class="w-full px-4 py-3 rounded-lg border border-emerald-900/20 bg-white focus:border-brand-green outline-none text-sm"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 px-6 rounded-lg bg-gradient-to-r from-brand-forest via-brand-deep to-brand-green hover:from-brand-green hover:to-brand-emerald text-white font-semibold text-sm transition shadow-md">
+                  <span class="lang-en">Send Inquiry (art.h@jpn-ent.net)</span>
+                  <span class="lang-jp hidden">メールを作成して送信する（art.h@jpn-ent.net）</span>
+                </button>
+              </form>
             </div>
           </div>
         </div>
-
-        <div class="lg:col-span-7">
-          <form onsubmit="sendMail(event)" class="bg-brand-sand p-8 sm:p-10 rounded-2xl border border-emerald-900/10 shadow-sm space-y-5">
-            <div class="grid sm:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-forest mb-2"><span class="lang-en">Full Name</span><span class="lang-jp hidden">お名前</span></label>
-                <input type="text" id="form-name" required class="w-full px-4 py-3 rounded-lg border border-emerald-900/20 bg-white focus:border-brand-green outline-none text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-forest mb-2"><span class="lang-en">Company / Organization</span><span class="lang-jp hidden">貴社名・団体名</span></label>
-                <input type="text" id="form-company" class="w-full px-4 py-3 rounded-lg border border-emerald-900/20 bg-white focus:border-brand-green outline-none text-sm" />
-              </div>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-forest mb-2"><span class="lang-en">Email Address</span><span class="lang-jp hidden">メールアドレス</span></label>
-                <input type="email" id="form-email" required class="w-full px-4 py-3 rounded-lg border border-emerald-900/20 bg-white focus:border-brand-green outline-none text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-brand-forest mb-2"><span class="lang-en">Area of Interest</span><span class="lang-jp hidden">ご相談内容</span></label>
-                <select id="form-service" class="w-full px-4 py-3 rounded-lg border border-emerald-900/20 bg-white focus:border-brand-green outline-none text-sm">
-                  <option value="Marketing & Consultation">Marketing &amp; Consultation</option>
-                  <option value="Physical Hub Operations">Physical Hub Operations</option>
-                  <option value="Content Creation">Content Creation</option>
-                  <option value="Integrated Growth Ecosystem">Integrated Growth Ecosystem</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-forest mb-2"><span class="lang-en">Message</span><span class="lang-jp hidden">お問い合わせ詳細</span></label>
-              <textarea id="form-message" rows="4" required class="w-full px-4 py-3 rounded-lg border border-emerald-900/20 bg-white focus:border-brand-green outline-none text-sm"></textarea>
-            </div>
-            <button type="submit" class="w-full py-3.5 px-6 rounded-lg bg-brand-forest hover:bg-brand-green text-white font-semibold text-sm transition shadow-md">
-              <span class="lang-en">Send Inquiry (art.h@jpn-ent.net)</span>
-              <span class="lang-jp hidden">メールを作成して送信する（art.h@jpn-ent.net）</span>
-            </button>
-          </form>
-        </div>
-      </div>
+      </section>
     </div>
-  </section>
+
+  </main>
 
   <!-- Footer -->
-  <footer class="bg-[#041E17] text-emerald-100/70 py-14 border-t border-emerald-900/50">
+  <footer class="bg-gradient-to-b from-[#031A14] to-[#02120E] text-emerald-100/70 py-14 border-t border-emerald-800/40">
     <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-10">
       <div>
         <div class="text-white font-display font-bold text-lg">JPN Entertainment LLC</div>
         <p class="mt-3 text-sm leading-relaxed">Bridging Japan and Las Vegas — A Gateway to Growth, Culture, and Connection.</p>
       </div>
       <div>
-        <div class="text-xs font-bold tracking-widest text-white uppercase mb-3">SERVICES</div>
+        <div class="text-xs font-bold tracking-widest text-white uppercase mb-3">NAVIGATION</div>
         <ul class="space-y-2 text-sm">
-          <li><a href="#services" class="hover:text-emerald-300 transition">Marketing &amp; Consultation</a></li>
-          <li><a href="#services" class="hover:text-emerald-300 transition">Physical Hub Operations</a></li>
-          <li><a href="#services" class="hover:text-emerald-300 transition">Content Creation</a></li>
+          <li><a href="#home" onclick="navigateTo('home', event)" class="hover:text-emerald-300 transition">Home</a></li>
+          <li><a href="#services" onclick="navigateTo('services', event)" class="hover:text-emerald-300 transition">Services</a></li>
+          <li><a href="#work" onclick="navigateTo('work', event)" class="hover:text-emerald-300 transition">Our Work</a></li>
+          <li><a href="#company" onclick="navigateTo('company', event)" class="hover:text-emerald-300 transition">Company</a></li>
         </ul>
       </div>
       <div>
@@ -781,6 +920,39 @@
   </footer>
 
   <script>
+    const VALID_PAGES = ['home', 'services', 'work', 'case-01', 'case-02', 'case-03', 'company', 'contact'];
+
+    function showPage(pageId) {
+      const target = VALID_PAGES.includes(pageId) ? pageId : 'home';
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('page-' + target).classList.remove('hidden');
+
+      const navGroup = target.startsWith('case-') ? 'work' : target;
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.getAttribute('data-nav') === navGroup) {
+          link.classList.add('text-brand-green', 'font-bold');
+        } else {
+          link.classList.remove('text-brand-green', 'font-bold');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function navigateTo(pageId, e) {
+      if (e) e.preventDefault();
+      history.pushState(null, '', '#' + pageId);
+      showPage(pageId);
+    }
+
+    window.addEventListener('popstate', () => {
+      const hash = window.location.hash.replace('#', '');
+      showPage(hash || 'home');
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
     function switchLang(lang) {
       document.querySelectorAll('.lang-en').forEach(el => el.classList.toggle('hidden', lang !== 'en'));
       document.querySelectorAll('.lang-jp').forEach(el => el.classList.toggle('hidden', lang !== 'jp'));
@@ -791,12 +963,16 @@
         ? 'px-3 py-1.5 text-xs font-bold rounded-md transition bg-white text-brand-forest shadow-sm'
         : 'px-3 py-1.5 text-xs font-bold rounded-md transition text-slate-500 hover:text-brand-forest';
     }
+
     function sendMail(e) {
       e.preventDefault();
       const s = encodeURIComponent('[Website Inquiry] ' + document.getElementById('form-service').value + ' - ' + document.getElementById('form-name').value);
       const b = encodeURIComponent('Name: ' + document.getElementById('form-name').value + '\nCompany: ' + document.getElementById('form-company').value + '\nEmail: ' + document.getElementById('form-email').value + '\n\n' + document.getElementById('form-message').value);
       window.location.href = 'mailto:art.h@jpn-ent.net?subject=' + s + '&body=' + b;
     }
+
+    const initialHash = window.location.hash.replace('#', '');
+    showPage(initialHash || 'home');
   </script>
 </body>
 </html>
