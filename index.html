@@ -38,8 +38,24 @@
   <!-- Navigation -->
   <header class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-900/10">
     <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="#home" onclick="navigateTo('home', event)" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-brand-forest via-brand-deep to-brand-green flex items-center justify-center text-white font-display font-bold text-lg tracking-tight shadow-sm group-hover:from-brand-green group-hover:to-brand-emerald transition">JPN</div>
+ <a href="#home" onclick="navigateTo('home', event)" class="flex items-center gap-3.5 group">
+        <svg class="w-20 h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="JPN Entertainment Logo">
+          <defs>
+            <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#052920"/>
+              <stop offset="50%" stop-color="#047857"/>
+              <stop offset="100%" stop-color="#10B981"/>
+            </linearGradient>
+          </defs>
+          <path d="M10 42 H105 L95 54 H25 Z" fill="url(#navLogoGrad)"/>
+          <path d="M35 60 H95 L90 70 H45 Z" fill="url(#navLogoGrad)"/>
+          <path d="M55 76 H95 L92 85 H65 Z" fill="url(#navLogoGrad)"/>
+          <path d="M310 42 H215 L225 54 H295 Z" fill="url(#navLogoGrad)"/>
+          <path d="M285 60 H225 L230 70 H275 Z" fill="url(#navLogoGrad)"/>
+          <path d="M265 76 H225 L228 85 H255 Z" fill="url(#navLogoGrad)"/>
+          <circle cx="160" cy="64" r="52" stroke="url(#navLogoGrad)" stroke-width="11" fill="white"/>
+          <text x="160" y="81" text-anchor="middle" fill="#052920" font-family="Georgia, serif" font-size="52" font-weight="bold">J</text>
+        </svg>
         <div>
           <span class="block font-display font-bold text-brand-forest text-lg leading-none">JPN Entertainment</span>
           <span class="block text-[11px] tracking-widest text-emerald-800/70 uppercase mt-1">Bridging Japan &amp; Las Vegas</span>
